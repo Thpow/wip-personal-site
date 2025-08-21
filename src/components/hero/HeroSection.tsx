@@ -1,9 +1,10 @@
 import { component$, useSignal, useVisibleTask$, useStylesScoped$ } from '@builder.io/qwik';
+import ImgPfp from '~/media/pfp.jpeg?jsx';
 
 export const HeroSection = component$(() => {
   const displayText = useSignal('');
   const showCursor = useSignal(true);
-  const fullText = "Full-Stack Developer | Problem Solver | Innovation Enthusiast";
+  const fullText = "Technical Intern at SAS | Computer Science & Data Science Student";
   
   useStylesScoped$(`
     .hero-section {
@@ -268,12 +269,9 @@ export const HeroSection = component$(() => {
       <div class="hero-content">
         <div class="profile-container">
           <div class="profile-image-wrapper">
-            <img 
-              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop"
+            <ImgPfp 
               alt="Profile"
               class="profile-image"
-              width={180}
-              height={180}
             />
             <div class="profile-status">
               <div class="status-dot"></div>
@@ -281,7 +279,7 @@ export const HeroSection = component$(() => {
           </div>
         </div>
         
-        <h1 class="hero-title animate-fadeInUp">John Doe</h1>
+        <h1 class="hero-title animate-fadeInUp">Thomas Powell</h1>
         
         <p class="hero-subtitle">
           <span class="typewriter-text">{displayText.value}</span>
@@ -295,8 +293,8 @@ export const HeroSection = component$(() => {
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
           </a>
-          <a href="/resume.pdf" download class="cta-button secondary">
-            <span>Download CV</span>
+          <a href="/powellthomas-resume.docx" download class="cta-button secondary">
+            <span>Download Resume</span>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
             </svg>

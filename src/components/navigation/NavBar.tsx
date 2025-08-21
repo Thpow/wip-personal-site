@@ -72,7 +72,7 @@ export const NavBar = component$(() => {
     .logo-icon {
       width: 32px;
       height: 32px;
-      background: linear-gradient(145deg, var(--neu-accent), var(--neu-accent-dark));
+      background: linear-gradient(145deg, #2e7d32, #795548);
       border-radius: var(--neu-radius-md);
       display: flex;
       align-items: center;
@@ -199,7 +199,7 @@ export const NavBar = component$(() => {
   return (
     <nav class="navbar">
       <a href="#home" class="logo" onClick$={() => handleNavClick('home')}>
-        <div class="logo-icon">JD</div>
+        <div class="logo-icon">TP</div>
         <span>Portfolio</span>
       </a>
       
