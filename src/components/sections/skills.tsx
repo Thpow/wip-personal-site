@@ -41,25 +41,27 @@ export const SkillsSection = component$(() => {
         }}
       >
         <span style={{ color: "var(--monolith-accent)", marginRight: "0.75rem" }}>
-          05
+          04
         </span>
         SKILLS
       </h2>
 
-      {/* Category grid */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-          gap: "var(--space-md)",
-        }}
-      >
-        {SKILL_CATEGORIES.map((cat) => (
+      {/* Grouped lists — resume style: label followed by comma-separated
+          skills. No rankings. */}
+      <div style={{ maxWidth: "640px" }}>
+        {SKILL_CATEGORIES.map((cat, i) => (
           <div
             key={cat.id}
             style={{
-              borderTop: "1px solid rgba(244, 244, 245, 0.15)",
-              paddingTop: "var(--space-sm)",
+              display: "grid",
+              gridTemplateColumns: "130px 1fr",
+              gap: "0.5rem 1rem",
+              padding: "var(--space-sm) 0",
+              borderTop:
+                i === 0
+                  ? "1px solid rgba(244, 244, 245, 0.15)"
+                  : "1px solid rgba(244, 244, 245, 0.08)",
+              alignItems: "baseline",
             }}
           >
             {/* Category label */}
@@ -67,92 +69,26 @@ export const SkillsSection = component$(() => {
               style={{
                 fontFamily: "ui-monospace, monospace",
                 fontSize: "12px",
-                color: "var(--monolith-white)",
-                opacity: 0.5,
+                color: "var(--monolith-accent)",
+                opacity: 0.7,
                 letterSpacing: "0.05em",
-                marginBottom: "0.25rem",
                 textTransform: "uppercase",
               }}
             >
               {cat.label}
             </div>
 
-            {/* Category description */}
+            {/* Skills — inline list */}
             <div
               style={{
                 fontFamily: "system-ui, sans-serif",
-                fontSize: "12px",
+                fontSize: "var(--type-body)",
                 color: "var(--monolith-white)",
-                opacity: 0.4,
-                lineHeight: 1.5,
-                marginBottom: "var(--space-sm)",
+                opacity: 0.85,
+                lineHeight: 1.7,
               }}
             >
-              {cat.description}
-            </div>
-
-            {/* Skill bars */}
-            <div>
-              {cat.skills.map((skill, si) => (
-                <div
-                  key={si}
-                  style={{
-                    marginBottom: "0.6rem",
-                  }}
-                >
-                  {/* Skill name + percentage */}
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "baseline",
-                      marginBottom: "0.2rem",
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontFamily: "system-ui, sans-serif",
-                        fontSize: "13px",
-                        color: "var(--monolith-white)",
-                        opacity: 0.85,
-                      }}
-                    >
-                      {skill.name}
-                    </span>
-                    <span
-                      style={{
-                        fontFamily: "ui-monospace, monospace",
-                        fontSize: "11px",
-                        color: "var(--monolith-accent)",
-                        opacity: 0.7,
-                      }}
-                    >
-                      {skill.level}%
-                    </span>
-                  </div>
-
-                  {/* Bar track + fill */}
-                  <div
-                    style={{
-                      height: "3px",
-                      background: "rgba(244, 244, 245, 0.08)",
-                      position: "relative",
-                      overflow: "hidden",
-                    }}
-                  >
-                    <div
-                      style={{
-                        position: "absolute",
-                        left: 0,
-                        top: 0,
-                        height: "100%",
-                        width: `${skill.level}%`,
-                        background: "rgba(244, 244, 245, 0.25)",
-                      }}
-                    />
-                  </div>
-                </div>
-              ))}
+              {cat.skills.map((s) => s.name).join(", ")}
             </div>
           </div>
         ))}

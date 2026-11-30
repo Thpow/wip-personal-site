@@ -4,17 +4,18 @@ import { useLocation } from "@builder.io/qwik-city";
 /**
  * CrossNav — persistent top-left page switcher.
  *
- * Two monospace links: "Research" (`/`) and "Portfolio" (`/portfolio`).
- * The link for the current route is dimmed and non-clickable (you're here).
- * Always visible regardless of scroll position, so either page is reachable
- * from the other at all times.
+ * Three monospace links: "Portfolio" (`/`), "Research" (`/research`), and
+ * "Résumé" (`/resume.pdf`). The link for the current route is dimmed and
+ * non-clickable (you're here). Always visible regardless of scroll position,
+ * so either page is reachable from the other at all times.
  *
  * Monolith aesthetic: barely visible labels, cyan underline on the active
  * page, no chrome.
  */
 const PAGES = [
-  { path: "/", label: "Research" },
-  { path: "/portfolio", label: "Portfolio" },
+  { path: "/", label: "Portfolio" },
+  { path: "/research", label: "Research" },
+  { path: "/resume.pdf", label: "Résumé" },
 ] as const;
 
 export const CrossNav = component$(() => {
@@ -45,7 +46,9 @@ export const CrossNav = component$(() => {
       }}
     >
       {PAGES.map((page) => {
-        const isHere = loc.url.pathname === page.path;
+        const here =
+          loc.url.pathname === "/" ? "/" : loc.url.pathname.replace(/\/+$/, "");
+        const isHere = here === page.path;
         return (
           <a
             key={page.path}

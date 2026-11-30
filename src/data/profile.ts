@@ -24,24 +24,13 @@ export const PROFILE: Profile = {
   ],
   education: [
     {
-      degree: "MS Data Science and Business Analytics",
-      institution: "UNC Charlotte",
-      dates: "Aug 2025 - Expected May 2027",
-    },
-    {
-      degree: "BS Computer Science (Data Science Concentration)",
-      institution: "UNC Charlotte",
-      dates: "Aug 2022 - May 2026",
+      degree: "BS Computer Science, Data Science Concentration",
+      institution: "University of North Carolina at Charlotte",
+      dates: "May 2026",
       gpa: "3.95 GPA",
-    },
-    {
-      degree: "AOIT Honors Program Graduate",
-      institution: "Academy of Information Technology",
-      dates: "Aug 2018 - Jun 2022",
     },
   ],
   certifications: [
-    "Second Place + Golden Hack Award — UNC Charlotte AxeHack 2024",
-    "AOIT Honors Program Graduate",
+    "Second Place and Golden Hack Award, UNC Charlotte AxeHack 2024",
   ],
 };

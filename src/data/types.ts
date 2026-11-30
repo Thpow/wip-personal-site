@@ -38,6 +38,8 @@ export interface Project {
   title: string;
   org?: string;
   category: ProjectCategory;
+  /** Resume grouping — "agentic" entries form the Agentic AI section. */
+  group?: "agentic" | "selected";
   summary: string;
   tech: string[];
   features: string[];
@@ -47,7 +49,6 @@ export interface Project {
 
 export interface Skill {
   name: string;
-  level: number;
 }
 
 export interface SkillCategory {

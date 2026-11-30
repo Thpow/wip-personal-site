@@ -29,7 +29,7 @@ export const ExperienceSection = component$(() => {
         }}
       >
         <span style={{ color: "var(--monolith-accent)", marginRight: "0.75rem" }}>
-          03
+          01
         </span>
         EXPERIENCE
       </h2>

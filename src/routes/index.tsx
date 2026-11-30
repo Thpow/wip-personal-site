@@ -1,31 +1,76 @@
 import { component$ } from "@builder.io/qwik";
 import { type DocumentHead } from "@builder.io/qwik-city";
-import { PaperLayout } from "../components/research";
-import { MonolithScene } from "../components/monolith/monolith-scene";
 import { SoundToggle } from "../components/monolith/sound-toggle";
 import { FaceNav } from "../components/monolith/face-nav";
 import { ScrollProgress } from "../components/monolith/scroll-progress";
 import { CrossNav } from "../components/monolith/cross-nav";
-import { BUILD_CYCLE } from "~/data/log-excerpt";
+import {
+  ProfileSection,
+  ExperienceSection,
+  ProjectsSection,
+  EducationSection,
+  SkillsSection,
+  ContactSection,
+} from "../components/sections";
 
 // Section anchors that exist on this route — used by FaceNav.
-const RESEARCH_SECTIONS = [
-  { id: "hero", label: "Monolith" },
-  { id: "abstract", label: "Abstract" },
-  { id: "methodology", label: "Methodology" },
-  { id: "architecture", label: "Architecture" },
-  { id: "results", label: "Results" },
-  { id: "discussion", label: "Discussion" },
+const PORTFOLIO_SECTIONS = [
+  { id: "profile", label: "Profile" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "education", label: "Education" },
+  { id: "skills", label: "Skills" },
+  { id: "contact", label: "Contact" },
 ];
 
 export default component$(() => {
   return (
     <main id="main" class="monolith">
       <CrossNav />
-      <MonolithScene />
-      <PaperLayout />
+      {/* Fresh-content notice — portfolio mirrors the current resume */}
+      <div
+        role="alert"
+        style={{
+          maxWidth: "1240px",
+          margin: "0 auto",
+          padding: "3.75rem 2rem 1.25rem",
+          borderBottom: "1px solid rgba(34, 211, 238, 0.25)",
+          background: "rgba(34, 211, 238, 0.05)",
+          fontFamily: "var(--font-mono)",
+          fontSize: "12px",
+          lineHeight: 1.6,
+          color: "#f4f4f5",
+          letterSpacing: "0.02em",
+        }}
+      >
+        <span
+          style={{
+            color: "var(--monolith-accent)",
+            fontWeight: 900,
+            letterSpacing: "0.18em",
+            marginRight: "0.6rem",
+          }}
+        >
+          NOTE
+        </span>
+        Content refreshed from the current resume — experience, projects, and
+        skills are up to date. See the{" "}
+        <a
+          href="/research"
+          style={{ color: "var(--monolith-accent)", textDecoration: "none" }}
+        >
+          Research page
+        </a>{" "}
+        for the deep dive on the system that built this site.
+      </div>
+      <ProfileSection />
+      <ExperienceSection />
+      <ProjectsSection />
+      <EducationSection />
+      <SkillsSection />
+      <ContactSection />
       <SoundToggle />
-      <FaceNav sections={RESEARCH_SECTIONS} />
+      <FaceNav sections={PORTFOLIO_SECTIONS} />
       <ScrollProgress />
       <footer
         style={{
@@ -39,44 +84,26 @@ export default component$(() => {
           textTransform: "uppercase",
         }}
       >
-        Built by the system this site describes
-        <div
-          style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: "10px",
-            color: "var(--monolith-white)",
-            opacity: 0.3,
-            letterSpacing: "0.1em",
-            textTransform: "uppercase",
-            marginTop: "0.5rem",
-          }}
-        >
-          Cycle {BUILD_CYCLE} complete. Built blind. Verified pending.
-        </div>
+        Thomas Powell — Portfolio
       </footer>
     </main>
   );
 });
 
 export const head: DocumentHead = {
-  title: "Thomas Powell — Digital Monolith",
+  title: "Thomas Powell — Portfolio",
   meta: [
     {
       name: "description",
       content:
-        "An immersive 3D research paper presenting the Devin Autopilot multi-agent system as impossible architecture. Built by the system it describes.",
-    },
-    {
-      name: "keywords",
-      content:
-        "multi-agent system, autonomous software development, Devin Autopilot, Three.js, research paper",
+        "Profile, experience, projects, skills, and contact for Thomas Powell.",
     },
     { name: "theme-color", content: "#050505" },
-    { property: "og:title", content: "Thomas Powell — Digital Monolith" },
+    { property: "og:title", content: "Thomas Powell — Portfolio" },
     {
       property: "og:description",
       content:
-        "An immersive 3D research paper presenting the Devin Autopilot multi-agent system as impossible architecture. Built by the system it describes.",
+        "Profile, experience, projects, skills, and contact for Thomas Powell.",
     },
     { property: "og:type", content: "website" },
   ],

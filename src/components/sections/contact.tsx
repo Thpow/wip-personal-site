@@ -45,7 +45,7 @@ export const ContactSection = component$(() => {
         }}
       >
         <span style={{ color: "var(--monolith-accent)", marginRight: "0.75rem" }}>
-          06
+          05
         </span>
         CONTACT
       </h2>
@@ -197,6 +197,44 @@ export const ContactSection = component$(() => {
           >
             {CONTACT.availability}
           </span>
+        </div>
+
+        {/* Résumé */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "120px 1fr",
+            gap: "1rem",
+            padding: "0.5rem 0",
+            alignItems: "baseline",
+            borderTop: "1px solid rgba(244, 244, 245, 0.08)",
+          }}
+        >
+          <span
+            style={{
+              fontFamily: "ui-monospace, monospace",
+              fontSize: "11px",
+              color: "var(--monolith-white)",
+              opacity: 0.5,
+              letterSpacing: "0.05em",
+              textTransform: "uppercase",
+            }}
+          >
+            RÉSUMÉ
+          </span>
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              fontFamily: "ui-monospace, monospace",
+              fontSize: "14px",
+              color: "var(--monolith-accent)",
+              textDecoration: "none",
+            }}
+          >
+            DOWNLOAD PDF ↗
+          </a>
         </div>
       </div>
 
