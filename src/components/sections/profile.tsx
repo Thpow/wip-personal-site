@@ -46,7 +46,7 @@ export const ProfileSection = component$(() => {
 
       {/* Bio — restrained body text, split into two paragraphs */}
       {(() => {
-        const splitMarker = "interning at SAS since June 2022.";
+        const splitMarker = "worked since June 2022.";
         const idx = PROFILE.bio.indexOf(splitMarker);
         if (idx === -1) {
           return (

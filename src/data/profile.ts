@@ -2,27 +2,25 @@ import type { Profile } from "./types";
 
 export const PROFILE: Profile = {
   name: "Thomas Powell",
-  title: "Technical Intern at SAS | CS & Data Science Student",
-  bio: "Student at UNC Charlotte, deeply invested in computers and software as both a hobby and career. Graduate of the Academy of Information Technology and interning at SAS since June 2022. Currently earning both BS in Computer Science with concentration in data science, and MS in Data Science and Business Analytics dual track. Work at SAS focuses on quality assurance infrastructure, cloud engineering, GenAI testing, and full-stack development. Specializes in creating automation tools, web applications, cloud infrastructure, and GenAI test strategies.",
+  title: "AI Engineer, SAS CI360 Evolving AI Team",
+  bio: "AI engineer on the SAS Customer Intelligence 360 Evolving AI team, where I've worked since June 2022. I build multi-agent systems that orchestrate CI360 objects through platform APIs, an AI-first sandbox UI for operating the product end to end, and DeepEval LLM-as-a-judge quality strategies for non-deterministic behavior. Beyond SAS, I design and run 24/7 collaborating teams of role-specialized AI agents. B.S. Computer Science (Data Science), UNC Charlotte, 3.95 GPA.",
   highlights: [
-    "3+ years as Technical Intern at SAS",
-    "BS Computer Science (3.95 GPA) & MS Data Science student",
+    "4+ years at SAS on the CI360 Evolving AI team",
+    "Multi-agent systems that run 24/7, unattended",
+    "GenAI quality strategy with DeepEval LLM-as-a-judge",
     "Second Place & Golden Hack Award at UNC Charlotte AxeHack",
-    "GenAI test strategy development using DeepEval",
-    "Paper trading app deployed to App Store",
-    "AOIT Honors Program Graduate",
-    "Experience with enterprise-scale projects",
+    "Paper trading app published to the App Store",
+    "BS Computer Science, UNC Charlotte — 3.95 GPA",
   ],
   interests: [
-    "Data Science",
-    "Artificial Intelligence",
-    "GenAI Development",
-    "Longevity Research",
-    "Finance & Fintech",
+    "Multi-Agent Systems",
+    "GenAI Evaluation",
+    "Rust Systems",
     "Cloud Infrastructure",
+    "Full-Stack Development",
+    "Data Science",
+    "Quantitative Trading",
     "DevOps Automation",
-    "Business Analytics",
-    "Econometrics",
   ],
   education: [
     {
@@ -33,7 +31,7 @@ export const PROFILE: Profile = {
     {
       degree: "BS Computer Science (Data Science Concentration)",
       institution: "UNC Charlotte",
-      dates: "Aug 2022 - Expected May 2026",
+      dates: "Aug 2022 - May 2026",
       gpa: "3.95 GPA",
     },
     {
@@ -43,8 +41,7 @@ export const PROFILE: Profile = {
     },
   ],
   certifications: [
-    "Adobe Dreamweaver CS5",
-    "Microsoft PowerPoint 2019",
-    "Microsoft Word 2019",
+    "Second Place + Golden Hack Award — UNC Charlotte AxeHack 2024",
+    "AOIT Honors Program Graduate",
   ],
 };

@@ -50,10 +50,9 @@ if (workerExists) {
 
   // Any occurrence of the bare specifier that is not part of the fixed one.
   const bareCount = worker.split(BARE_SPECIFIER).length - 1;
-  const fixedCount = worker.split(FIXED_SPECIFIER).length - 1;
   check(
     "dist/_worker.js has no unfixed bare \"entry.cloudflare-pages\" specifier",
-    bareCount - fixedCount === 0,
+    bareCount === 0,
     "A bare \"entry.cloudflare-pages\" import survived. Cloudflare will fail to resolve it at runtime (production 500). The `fix-worker` replace in package.json only rewrites the FIRST occurrence — if the adapter now emits several, change it to a global replace.",
   );
 }

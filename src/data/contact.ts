@@ -6,5 +6,5 @@ export const CONTACT: ContactInfo = {
   location: "Charlotte, NC",
   linkedin: "https://www.linkedin.com/in/twpow/",
   github: "https://github.com/Thpow",
-  availability: "Currently interning at SAS",
+  availability: "SAS CI360 Evolving AI team",
 };

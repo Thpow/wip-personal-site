@@ -32,8 +32,8 @@ export default component$(() => {
           maxWidth: "1240px",
           margin: "0 auto",
           padding: "1.25rem 2rem",
-          borderBottom: "1px solid rgba(229, 57, 53, 0.35)",
-          background: "rgba(229, 57, 53, 0.06)",
+          borderBottom: "1px solid rgba(34, 211, 238, 0.25)",
+          background: "rgba(34, 211, 238, 0.05)",
           fontFamily: "var(--font-mono)",
           fontSize: "12px",
           lineHeight: 1.6,
@@ -43,17 +43,17 @@ export default component$(() => {
       >
         <span
           style={{
-            color: "#ff6b6b",
+            color: "var(--monolith-accent)",
             fontWeight: 900,
             letterSpacing: "0.18em",
             marginRight: "0.6rem",
           }}
         >
-          ⚠ WIP
+          NOTE
         </span>
-        This portfolio is a work in progress. The experience, projects, and
-        skills below are approximately two years out of date and are being
-        refreshed. See the Research page for current work.
+        Content refreshed from the current resume — experience, projects, and
+        skills are up to date. See the Research page for the deep dive on the
+        system that built this site.
       </div>
       <ProfileSection />
       <ExperienceSection />
