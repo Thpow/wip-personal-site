@@ -109,6 +109,11 @@ export function init(container: HTMLElement): SceneHandle {
   controls.enablePan = false;
   // Disable wheel zoom so scrolling the page works over the 100vh hero canvas.
   controls.enableZoom = false;
+  // OrbitControls sets touch-action:none on the canvas, which makes the
+  // full-viewport hero swallow every vertical swipe on mobile — the page can
+  // never scroll. Restore pan-y so vertical gestures scroll the page while
+  // horizontal gestures still rotate the scene.
+  renderer.domElement.style.touchAction = "pan-y";
 
   // Corridor interior bounds for the per-frame camera clamp. Kept slightly
   // inside the walls so the camera never clips through a surface.
