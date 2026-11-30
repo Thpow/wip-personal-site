@@ -1,4 +1,9 @@
-import { component$, useStore, useVisibleTask$ } from "@builder.io/qwik";
+import {
+  component$,
+  Fragment,
+  useStore,
+  useVisibleTask$,
+} from "@builder.io/qwik";
 import { PAPER_SECTIONS } from "~/data/paper";
 
 const HOOK_PHRASE = "this site is the output of the system it describes";
@@ -54,14 +59,15 @@ export const Abstract = component$(() => {
       return <span style={{ fontWeight: 900 }}>{hookWords.join(" ")}</span>;
     }
     return hookWords.map((word, i) => (
-      <span
-        key={i}
-        class="kinetic-word"
-        style={{ "--word-index": String(i) } as Record<string, string>}
-      >
-        {word}
+      <Fragment key={i}>
+        <span
+          class="kinetic-word"
+          style={{ "--word-index": String(i) } as Record<string, string>}
+        >
+          {word}
+        </span>
         {i < hookWords.length - 1 ? " " : ""}
-      </span>
+      </Fragment>
     ));
   };
 

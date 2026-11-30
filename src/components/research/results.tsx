@@ -62,7 +62,11 @@ export const Results = component$(() => {
           const hookIdx = lowerPara.indexOf(HOOK_PHRASE);
           const before = para.slice(0, hookIdx);
           const hook = para.slice(hookIdx, hookIdx + HOOK_PHRASE.length);
-          const after = para.slice(hookIdx + HOOK_PHRASE.length);
+          const rawAfter = para.slice(hookIdx + HOOK_PHRASE.length);
+          // Trailing punctuation belongs to the hook line — otherwise the
+          // period orphans onto the start of the following paragraph.
+          const punct = rawAfter.match(/^[.,;:!?]+/)?.[0] ?? "";
+          const after = rawAfter.slice(punct.length);
 
           return (
             <div key={i} style={{ marginBottom: "1.5rem" }}>
@@ -92,6 +96,7 @@ export const Results = component$(() => {
                 }}
               >
                 {hook}
+                {punct}
               </p>
               {after && (
                 <p

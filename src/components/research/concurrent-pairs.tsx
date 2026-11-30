@@ -3,12 +3,13 @@ import { CONCURRENT_PAIRS, AGENTS_BY_NUMBER } from "~/data/agents";
 
 // ─── Layout constants ─────────────────────────────────────────────────
 const VIEW_W = 800;
-const VIEW_H = 360; // fits 2 pair groups (3 beams + 2 beams) with tight gaps
-const BEAM_WIDTH = 14;
-const BEAM_HEIGHT = 80; // vertical extent reserved per group
-const PAIR_GAP = 48; // vertical gap between pair groups
-const BEAM_GAP = 30; // vertical gap between parallel beams within a pair
-const LABEL_OFFSET = 24; // px below beam base for label
+const VIEW_H = 320; // 2 pair groups (3 beams + 2 beams) with group titles
+const BEAM_H = 24; // beam thickness — tall enough to hold an inline label
+const PAIR_GAP = 52; // vertical gap between pair groups
+const BEAM_GAP = 42; // vertical gap between parallel beams within a pair
+const GROUP_TITLE_H = 26; // vertical space reserved above each group title
+const BEAM_X = 64;
+const BEAM_END_X = VIEW_W - 64;
 
 interface Beam {
   agent: number;
@@ -21,10 +22,9 @@ interface Beam {
 
 interface PairGroup {
   pairIndex: number;
+  title: string;
   beams: Beam[];
-  tieBeamY: number; // mid-height for tie-beams
-  startX: number;
-  endX: number;
+  topY: number;
 }
 
 const AGENT_LABELS: Record<number, string> = {
@@ -37,38 +37,33 @@ const AGENT_LABELS: Record<number, string> = {
 };
 
 function buildPairGroups(): PairGroup[] {
-  const groupHeight = BEAM_HEIGHT;
-  let currentY = 40;
+  let currentY = 20;
 
   return CONCURRENT_PAIRS.map((pair, pairIndex) => {
     const allAgents = [pair.primary, ...pair.companions];
-    const beamCount = allAgents.length;
-    const groupH = (beamCount - 1) * BEAM_GAP + groupHeight;
-    const startX = 80;
-    const endX = VIEW_W - 80;
+    const groupTop = currentY + GROUP_TITLE_H;
 
     const beams: Beam[] = allAgents.map((agent, bi) => {
       const agentSpec = AGENTS_BY_NUMBER[agent];
       return {
         agent,
         isPrimary: agent === pair.primary,
-        x: startX,
-        y: currentY + bi * BEAM_GAP,
+        x: BEAM_X,
+        y: groupTop + bi * BEAM_GAP,
         label: AGENT_LABELS[agent] ?? `AGENT ${agent}`,
         role: agentSpec?.role ?? "",
       };
     });
 
-    const tieBeamY = currentY + groupHeight / 2;
+    const primaryLabel = AGENT_LABELS[pair.primary] ?? `AGENT ${pair.primary}`;
     const group: PairGroup = {
       pairIndex,
+      title: `PAIR ${pairIndex + 1} — ${primaryLabel} PRIMARY + ${pair.companions.length} COMPANION${pair.companions.length > 1 ? "S" : ""}`,
       beams,
-      tieBeamY,
-      startX,
-      endX,
+      topY: groupTop,
     };
 
-    currentY += groupH + PAIR_GAP;
+    currentY = groupTop + (allAgents.length - 1) * BEAM_GAP + BEAM_H + PAIR_GAP;
     return group;
   });
 }
@@ -109,12 +104,25 @@ export const ConcurrentPairs = component$(() => {
         />
         {PAIR_GROUPS.map((group) => (
           <g key={group.pairIndex}>
+            {/* Group title */}
+            <text
+              x={BEAM_X - 4}
+              y={group.topY - 10}
+              font-family="ui-monospace, monospace"
+              font-size={10}
+              fill="#22d3ee"
+              opacity={0.55}
+              letter-spacing="0.1em"
+            >
+              {group.title}
+            </text>
+
             {/* Parallel beams */}
             {group.beams.map((beam) => {
               const isHovered = state.hoveredAgent === beam.agent;
               const opacity = isHovered ? 1.0 : 0.6;
               const strokeWidth = beam.isPrimary ? 1.5 : 1;
-              const beamLen = group.endX - group.startX;
+              const beamLen = BEAM_END_X - BEAM_X;
 
               return (
                 <g key={beam.agent}>
@@ -122,7 +130,7 @@ export const ConcurrentPairs = component$(() => {
                     x={beam.x}
                     y={beam.y}
                     width={beamLen}
-                    height={BEAM_WIDTH}
+                    height={BEAM_H}
                     fill="#0a0a0c"
                     stroke="#22d3ee"
                     stroke-opacity={opacity}
@@ -152,33 +160,35 @@ export const ConcurrentPairs = component$(() => {
                       x={beam.x - 4}
                       y={beam.y - 2}
                       width={4}
-                      height={BEAM_WIDTH + 4}
+                      height={BEAM_H + 4}
                       fill="#22d3ee"
                       opacity={0.6}
                     />
                   )}
-                  {/* Beam label */}
+                  {/* Beam label — inside the beam, left end */}
                   <text
-                    x={beam.x}
-                    y={beam.y + BEAM_WIDTH + LABEL_OFFSET}
+                    x={beam.x + 14}
+                    y={beam.y + BEAM_H / 2 + 4.5}
                     font-family="ui-monospace, monospace"
-                    font-size={11}
+                    font-size={12}
+                    font-weight={600}
                     fill={isHovered ? "#22d3ee" : "#f4f4f5"}
-                    opacity={isHovered ? 1.0 : 0.8}
+                    opacity={isHovered ? 1.0 : 0.9}
                   >
                     {beam.label}
-                    {beam.isPrimary ? " ◆ PRIMARY" : ""}
+                    {beam.isPrimary ? "  ◆" : ""}
                   </text>
-                  {/* Role annotation */}
+                  {/* Role annotation — inside the beam, right end */}
                   <text
-                    x={beam.x}
-                    y={beam.y + BEAM_WIDTH + LABEL_OFFSET + 14}
+                    x={beam.x + beamLen - 14}
+                    y={beam.y + BEAM_H / 2 + 4}
+                    text-anchor="end"
                     font-family="ui-monospace, monospace"
-                    font-size={9}
+                    font-size={10}
                     fill="#f4f4f5"
-                    opacity={0.4}
+                    opacity={0.45}
                   >
-                    {beam.role}
+                    {beam.isPrimary ? "writes" : "read-only companion"}
                   </text>
                 </g>
               );
@@ -187,36 +197,21 @@ export const ConcurrentPairs = component$(() => {
             {/* Tie-beams connecting parallel beams at mid-height */}
             {group.beams.slice(1).map((beam, bi) => {
               const prevBeam = group.beams[bi]!;
-              const tieX1 = group.startX + 40;
-              const tieX2 = group.endX - 40;
-              const y1 = prevBeam.y + BEAM_WIDTH / 2;
-              const y2 = beam.y + BEAM_WIDTH / 2;
-              return (
-                <g key={`tie-${group.pairIndex}-${bi}`}>
-                  {/* Tie-beam at left */}
-                  <line
-                    x1={tieX1}
-                    y1={y1}
-                    x2={tieX1}
-                    y2={y2}
-                    stroke="#22d3ee"
-                    stroke-opacity={0.3}
-                    stroke-width={1}
-                    stroke-dasharray="4 2"
-                  />
-                  {/* Tie-beam at right */}
-                  <line
-                    x1={tieX2}
-                    y1={y1}
-                    x2={tieX2}
-                    y2={y2}
-                    stroke="#22d3ee"
-                    stroke-opacity={0.3}
-                    stroke-width={1}
-                    stroke-dasharray="4 2"
-                  />
-                </g>
-              );
+              const y1 = prevBeam.y + BEAM_H / 2;
+              const y2 = beam.y + BEAM_H / 2;
+              return [BEAM_X + 40, BEAM_END_X - 40].map((tieX) => (
+                <line
+                  key={`tie-${group.pairIndex}-${bi}-${tieX}`}
+                  x1={tieX}
+                  y1={y1}
+                  x2={tieX}
+                  y2={y2}
+                  stroke="#22d3ee"
+                  stroke-opacity={0.3}
+                  stroke-width={1}
+                  stroke-dasharray="4 2"
+                />
+              ));
             })}
           </g>
         ))}

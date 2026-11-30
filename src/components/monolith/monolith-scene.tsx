@@ -17,7 +17,7 @@ import {
 } from "@builder.io/qwik";
 
 const PROFILE_BIO =
-  "Student at UNC Charlotte, deeply invested in computers and software as both a hobby and career. Technical Intern at SAS since June 2022. BS Computer Science (Data Science) & MS Data Science and Business Analytics dual track.";
+  "AI engineer on the SAS Customer Intelligence 360 Evolving AI team, building multi-agent systems that run around the clock. BS Computer Science (Data Science), UNC Charlotte.";
 
 const TIMEOUT_MS = 5000;
 
@@ -244,11 +244,25 @@ export const MonolithScene = component$(() => {
           pointerEvents: "none",
         }}
       >
+        <style
+          dangerouslySetInnerHTML={`
+          @keyframes scroll-cue-drop {
+            0% { transform: translateY(-2px); opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(26px); opacity: 0; }
+          }
+          .scroll-cue-drop { animation: scroll-cue-drop 2.4s ease-in-out infinite; }
+          @media (prefers-reduced-motion: reduce) {
+            .scroll-cue-drop { animation: none; opacity: 0.5; }
+          }
+        `}
+        />
         <span
           style={{
             fontFamily: "ui-monospace, monospace",
-            fontSize: "9px",
-            color: "rgba(245, 245, 245, 0.3)",
+            fontSize: "10px",
+            color: "rgba(245, 245, 245, 0.45)",
             letterSpacing: "0.3em",
           }}
         >
@@ -256,12 +270,26 @@ export const MonolithScene = component$(() => {
         </span>
         <div
           style={{
+            position: "relative",
             width: "1px",
             height: "32px",
             background:
               "linear-gradient(to bottom, rgba(0, 229, 255, 0.4), transparent)",
           }}
-        />
+        >
+          <div
+            class="scroll-cue-drop"
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              width: "1px",
+              height: "8px",
+              background: "#00e5ff",
+              boxShadow: "0 0 6px rgba(0, 229, 255, 0.8)",
+            }}
+          />
+        </div>
       </div>
     </section>
   );
