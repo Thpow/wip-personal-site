@@ -62,3 +62,7 @@ yarn-error.log*
 # Debug / scratch output
 tsc-errors.txt
 *.tsbuildinfo
+
+# Resume binaries — source lives in ~/Documents/resume/, never commit
+**/Thomas_Powell_Resume.*
+**/powellthomas-resume.*
