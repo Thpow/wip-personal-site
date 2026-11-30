@@ -78,46 +78,61 @@ export const Discussion = component$(() => {
         DISCUSSION
       </h2>
 
-      <div style={{ maxWidth: "var(--measure)" }}>
-        {paragraphs.map((para, i) => {
-          // ## prefix → h3 subsection heading (cyan monospace)
-          if (para.startsWith("## ")) {
-            return (
-              <h3
-                key={i}
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "var(--type-mono)",
-                  color: "var(--monolith-white)",
-                  opacity: 0.5,
-                  marginTop: "var(--space-md)",
-                  marginBottom: "0.75rem",
-                  letterSpacing: "0.05em",
-                }}
-              >
-                {para.slice(3)}
-              </h3>
-            );
-          }
-          return (
-            <div key={i}>
-              <p
-                style={{
-                  fontFamily: "var(--font-sans)",
-                  fontSize: "var(--type-body)",
-                  lineHeight: 1.7,
-                  marginBottom: "1rem",
-                  color: "var(--monolith-white)",
-                  opacity: 0.85,
-                }}
-              >
-                {para}
-              </p>
-              {para.startsWith(FIGURE_AFTER) && figure}
+      {/* Text flows at --measure; the figure breaks out to the full article
+          column like figures 1-3 by splitting the paragraphs into segments. */}
+      {(() => {
+        const figIdx = paragraphs.findIndex((p) =>
+          p.startsWith(FIGURE_AFTER),
+        );
+        const segments =
+          figIdx === -1
+            ? [paragraphs]
+            : [paragraphs.slice(0, figIdx + 1), paragraphs.slice(figIdx + 1)];
+
+        return segments.map((segment, si) => (
+          <div key={si}>
+            <div style={{ maxWidth: "var(--measure)" }}>
+              {segment.map((para, i) => {
+                // ## prefix → h3 subsection heading (cyan monospace)
+                if (para.startsWith("## ")) {
+                  return (
+                    <h3
+                      key={i}
+                      style={{
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "var(--type-mono)",
+                        color: "var(--monolith-white)",
+                        opacity: 0.5,
+                        marginTop: "var(--space-md)",
+                        marginBottom: "0.75rem",
+                        letterSpacing: "0.05em",
+                      }}
+                    >
+                      {para.slice(3)}
+                    </h3>
+                  );
+                }
+                return (
+                  <p
+                    key={i}
+                    style={{
+                      fontFamily: "var(--font-sans)",
+                      fontSize: "var(--type-body)",
+                      lineHeight: 1.7,
+                      marginBottom: "1rem",
+                      color: "var(--monolith-white)",
+                      opacity: 0.85,
+                    }}
+                  >
+                    {para}
+                  </p>
+                );
+              })}
             </div>
-          );
-        })}
-      </div>
+            {si === 0 && figIdx !== -1 && figure}
+          </div>
+        ));
+      })()}
     </section>
   );
 });
