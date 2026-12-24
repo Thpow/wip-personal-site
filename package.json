@@ -20,7 +20,7 @@
     "build.server": "vite build --outDir dist -c adapters/cloudflare-pages/vite.config.ts",
     "build.types": "tsc --incremental --noEmit",
     "deploy": "wrangler pages deploy ./dist",
-    "fix-worker": "node -e \"const fs = require('fs'); const content = fs.readFileSync('dist/_worker.js', 'utf8'); fs.writeFileSync('dist/_worker.js', content.replace('\\\"entry.cloudflare-pages\\\"', '\\\".\/entry.cloudflare-pages\\\"'));\"",
+    "fix-worker": "node scripts/fix-worker.mjs",
     "dev": "vite --mode ssr",
     "dev.debug": "node --inspect-brk ./node_modules/vite/bin/vite.js --mode ssr --force",
     "fmt": "prettier --write .",
