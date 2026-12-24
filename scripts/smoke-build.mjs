@@ -58,9 +58,42 @@ if (workerExists) {
 }
 
 check(
+  "dist/entry.cloudflare-pages.js exists and is non-empty",
+  isNonEmptyFile(join(DIST, "entry.cloudflare-pages.js")),
+  "The Cloudflare Pages server entry bundle imported by dist/_worker.js is missing. Check `build.server`.",
+);
+
+check(
   "dist/index.html exists and is non-empty",
   isNonEmptyFile(join(DIST, "index.html")),
   "Static prerender produced no index.html. Check the `ssg.include` setting in adapters/cloudflare-pages/vite.config.ts.",
+);
+
+check(
+  "dist/research/index.html exists and is non-empty",
+  isNonEmptyFile(join(DIST, "research", "index.html")),
+  "Static prerender produced no research/index.html. Check `src/routes/research/index.tsx` and `ssg.include`.",
+);
+
+check(
+  "dist/404.html exists and is non-empty",
+  isNonEmptyFile(join(DIST, "404.html")),
+  "Static prerender produced no 404.html. Check `src/routes/404.tsx`.",
+);
+
+check(
+  "dist/q-manifest.json exists and is valid JSON",
+  (() => {
+    const manifestPath = join(DIST, "q-manifest.json");
+    if (!isNonEmptyFile(manifestPath)) return false;
+    try {
+      JSON.parse(readFileSync(manifestPath, "utf8"));
+      return true;
+    } catch {
+      return false;
+    }
+  })(),
+  "The Qwik client manifest is missing or malformed. Check `build.client`.",
 );
 
 check(
