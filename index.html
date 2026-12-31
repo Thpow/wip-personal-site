@@ -265,7 +265,7 @@
       <div class="section-copy">
       <div class="kick">04 · parallelism</div>
       <h2>the fleet</h2>
-      <p class="blurb">nine agents, nine worktrees, one rust workspace in four days.</p>
+      <p class="blurb">parallel agents, isolated worktrees, one rust workspace.</p>
       </div>
       <div class="section-main">
 
@@ -295,7 +295,7 @@
           <span class="row"><code class="source-text"><span class="tk-k">let</span> <span class="tk-f">workspace</span> = <span class="tk-f">fleet</span><span class="tk-p">.</span><span class="tk-f">spawn</span><span class="tk-p">&lt;</span><span class="tk-t">RustWorkspace</span><span class="tk-p">&gt;</span>(<span class="tk-n">9</span>)</code></span>
           <span class="row"><code class="source-text">  .<span class="tk-f">coordinate</span>(.<span class="tk-t">Github</span><span class="tk-p">{</span> discussions, pull_requests <span class="tk-p">}</span>)</code><span class="note">isolated worktrees, shared history</span></span>
           <span class="row"><code class="source-text">  .<span class="tk-f">port</span>(ts_globe <span class="tk-p">→</span> rust_workspace)</code></span>
-          <span class="row"><code class="source-text">  .<span class="tk-f">join</span>()?</code><span class="note">4 days · one shared rust workspace</span></span>
+          <span class="row"><code class="source-text">  .<span class="tk-f">join</span>()?</code><span class="note">one shared rust workspace</span></span>
         </div>
       </div>
       <p class="cap"><b>click a callsign.</b> each bird holds one mandate, one worktree, one slice of the platform — rook decides what lands.</p>
@@ -464,14 +464,63 @@
         </div>
         <div class="rowline">
           <span class="what"><span class="mark">▸</span><a class="project-link" href="https://github.com/Thpow/slimefun-fabric">Slimefun Fabric</a>
-            <span class="sub">Server-side Fabric port of Slimefun4 + 36 addons for Minecraft 26.3 — data-driven engine, mechanics runtime, DataLint + GameTest suite.</span>
+            <span class="sub">Server-side Fabric port of Slimefun4 and its addon packs for Minecraft 26.3 — data-driven engine, mechanics runtime, DataLint + GameTest suite.</span>
             <span class="tags"><i>Java</i><i>Fabric</i><i>Data-driven runtime</i><i>GameTest</i></span>
           </span>
           <span class="when">systems</span>
         </div>
         <div class="rowline">
+          <span class="what"><span class="mark">▸</span>Devin Autopilot
+            <span class="sub">Autonomous software-engineering system of role-specialized agents with failure recovery, crash detection, self-restart, and model fallback, designed for unattended development.</span>
+            <span class="tags"><i>Python</i><i>Multi-agent systems</i><i>Agent Client Protocol</i></span>
+          </span>
+          <span class="when">agents</span>
+        </div>
+        <div class="rowline">
+          <span class="what"><span class="mark">▸</span><a class="project-link" href="https://github.com/Thpow/worldwideview-rust">Bliss Geospatial Intelligence Platform</a>
+            <span class="sub">Rust geospatial intelligence platform foundation — typed entity model, plugin contracts, ingestion connectors, Axum realtime API, browser globe shell, and CLI.</span>
+            <span class="tags"><i>Rust</i><i>Axum</i><i>WebSockets</i><i>Geospatial data</i></span>
+          </span>
+          <span class="when">rust</span>
+        </div>
+        <div class="rowline">
+          <span class="what"><span class="mark">▸</span>Enterprise Vigilance Analytics + Autonomous Options Desk
+            <span class="sub">Private geospatial analytics design study with open-data ingestion, an MCP server surface, audit-first broker execution, and an approval-gated multi-agent trading desk.</span>
+            <span class="tags"><i>Rust</i><i>MCP</i><i>PostgreSQL</i><i>Risk controls</i></span>
+          </span>
+          <span class="when">rust</span>
+        </div>
+        <div class="rowline">
+          <span class="what"><span class="mark">▸</span><a class="project-link" href="https://github.com/Thpow/bliss-intelligence">Bliss Intelligence</a> / <a class="project-link" href="https://github.com/Thpow/bliss-kit">Bliss Kit</a>
+            <span class="sub">Local persistent-mind research desk plus standalone public-safe memory kit — hash-chained corpus, cited recall, MCP server, steering mailbox, and cockpit.</span>
+            <span class="tags"><i>JavaScript</i><i>Node.js</i><i>MCP</i><i>Information retrieval</i></span>
+          </span>
+          <span class="when">agents</span>
+        </div>
+        <div class="rowline">
+          <span class="what"><span class="mark">▸</span><a class="project-link" href="https://github.com/Thpow/x402-openapi">x402 Intelligence APIs &amp; Agent Economy Pulse</a>
+            <span class="sub">Public x402/OpenAPI endpoint metadata and a cross-platform agent-work market data feed, with public-safe specifications and no credential material.</span>
+            <span class="tags"><i>OpenAPI</i><i>x402</i><i>REST APIs</i><i>Data feeds</i></span>
+          </span>
+          <span class="when">x402</span>
+        </div>
+        <div class="rowline">
+          <span class="what"><span class="mark">▸</span>BloodMC
+            <span class="sub">Experimental Minecraft server written in Blood — vanilla protocol codec, generated data tables, chunk streaming, multiplayer interaction, and an in-progress Bedrock RakNet edge.</span>
+            <span class="tags"><i>Blood</i><i>Network programming</i><i>Game systems</i></span>
+          </span>
+          <span class="when">systems</span>
+        </div>
+        <div class="rowline">
+          <span class="what"><span class="mark">▸</span>Compositum Evolute
+            <span class="sub">Kalshi crypto market-making bot with paper/replay harnesses, evolutionary parameter search, explicit risk gates, and calibration diagnostics; pre-profitability validation.</span>
+            <span class="tags"><i>Python</i><i>Algorithmic trading</i><i>Backtesting</i><i>Risk management</i></span>
+          </span>
+          <span class="when">finance</span>
+        </div>
+        <div class="rowline">
           <span class="what"><span class="mark">▸</span>MutaCrypt
-            <span class="sub">Evolutionary strategy lab that breeds 500 strategies with a vectorized backtester and LLM-guided mutation, shown as a live phylogeny tree.</span>
+            <span class="sub">Evolutionary strategy lab that breeds strategy populations with a vectorized backtester and LLM-guided mutation, shown as a live phylogeny tree.</span>
             <span class="tags"><i>Rust</i><i>Axum</i><i>Rayon</i><i>Next.js</i><i>Three.js</i></span>
           </span>
           <span class="when">ai</span>
@@ -512,9 +561,16 @@
           <span class="when">data</span>
         </div>
         <div class="rowline">
-          <span class="what"><span class="mark">▸</span>Data Science &amp; Algorithmic Trading
-            <span class="sub">S&amp;P 500 return regression, ticker clustering, people analytics, and IMC Prosperity 2025 algorithmic trading studies.</span>
-            <span class="tags"><i>Python</i><i>pandas</i><i>scikit-learn</i><i>Regression</i></span>
+          <span class="what"><span class="mark">▸</span><a class="project-link" href="https://github.com/Thpow/imc-prosperity-2025-team-shell">IMC Prosperity 2025</a>
+            <span class="sub">Python algorithmic-trading competition workspace for market-data analysis, strategy experiments, and iterative round research.</span>
+            <span class="tags"><i>Python</i><i>Algorithmic trading</i><i>Backtesting</i></span>
+          </span>
+          <span class="when">finance</span>
+        </div>
+        <div class="rowline">
+          <span class="what"><span class="mark">▸</span>Data Science &amp; Algorithmic Trading Research
+            <span class="sub">S&amp;P 500 return regression, candlestick random forests, ticker clustering, employee-retention prediction, minimum-wage econometrics, gold/crypto correlation, and walk-forward strategy evaluation.</span>
+            <span class="tags"><i>Python</i><i>pandas</i><i>scikit-learn</i><i>Econometrics</i></span>
           </span>
           <span class="when">research</span>
         </div>
