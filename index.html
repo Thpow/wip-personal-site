@@ -77,11 +77,11 @@
     <!-- ============ hero ============ -->
     <section class="hero" id="top" aria-label="Introduction">
       <p style="font-size:12px;color:var(--ink-faint);letter-spacing:0.22em;text-transform:uppercase;margin-bottom:1.6em">portfolio · charlotte nc · est. mmxxii</p>
-      <h1 class="word">Thomas<span class="last">Powell</span></h1>
+      <h1 class="word">Thomas <span class="last">Powell</span></h1>
       <p class="pitch">
         an ai engineer who builds agent teams that
         <span class="rotor" aria-label="run themselves"><span>run themselves.</span><span>never sleep.</span><span>review each other.</span><span>ship while i sleep.</span><span>keep receipts.</span></span><br>
-        <span class="dim">multi-agent systems, genai evals, and the cloud plumbing under both at sas ci360.</span>
+        <span class="dim"><span class="stamp">multi-agent systems</span>, <span class="stamp">genai evals</span>, and the <span class="stamp">cloud plumbing</span> under both at sas ci360.</span>
       </p>
       <p class="meta">
         <span>ai engineer @ sas</span><span class="sep">·</span>
@@ -120,9 +120,12 @@
 
     <!-- ============ 01 numbers ============ -->
     <section class="band" id="numbers" aria-label="Numbers">
+      <div class="section-copy">
       <div class="kick">01 · receipts</div>
-      <h2><span class="hash">##</span>numbers</h2>
-      <p class="blurb">claims are cheap. these are the ones with bars behind them — measured against what came before, or against how long a human team would take.</p>
+      <h2>numbers</h2>
+      <p class="blurb">receipts over adjectives — every claim here carries a baseline or a measured outcome.</p>
+      </div>
+      <div class="section-main">
 
       <div data-isl="metric-tabs" data-isl-on="load">
         <div class="tabs" role="tablist" aria-label="Metric group">
@@ -224,13 +227,17 @@
         </div>
       </div>
       <p class="cap"><b>every number is a before/after.</b> no estimated line goes up without a baseline under it.</p>
+    </div>
     </section>
 
     <!-- ============ 02 work ============ -->
     <section class="band" id="work" aria-label="Experience">
+      <div class="section-copy">
       <div class="kick">02 · day job</div>
-      <h2><span class="hash">##</span>work</h2>
-      <p class="blurb">four and a half years on the customer intelligence 360 platform — intern to engineer, same team, same mission: make marketing software behave like a colleague.</p>
+      <h2>work</h2>
+      <p class="blurb">intern to engineer on customer intelligence 360 — same team, same mission: make marketing software behave like a colleague.</p>
+      </div>
+      <div class="section-main">
 
       <div class="rows" data-isl="work" data-isl-on="near">
         <div class="exp" data-open>
@@ -241,9 +248,9 @@
             <span class="when">Oct 2026 - Present</span>
           </button>
           <ul class="exp-body">
-            <li>Designed a multi-agent orchestration system for CI360 — a supervisor agent reads plain-language requests and delegates to specialized sub-agents that create, configure, and link marketing objects through platform APIs</li>
-            <li>Built the AI-first sandbox web UI to run CI360 end to end through the agent, along with the SAS 360 Documentation Agent, which answers natural-language questions over production docs using retrieval (chunking and reranking)</li>
-            <li class="tags"><i>Multi-agent systems</i><i>LLM agents</i><i>RAG</i><i>Python</i><i>TypeScript</i></li>
+            <li>Built a multi-agent orchestration system for CI360 — a supervisor agent reads plain-language requests and delegates to specialized sub-agents that create, configure, and link marketing objects through platform APIs. Migrated the design to an MCP-first harness, removing bespoke multi-agent infrastructure in favor of harness engineering</li>
+            <li>Built an AI-first web UI to run CI360 end-to-end through the agent, plus the SAS 360 Documentation Agent, which answers natural-language questions over production docs using retrieval (chunking and reranking). Migrated the documentation agent to an MCP tool aligned with the MCP-first harness</li>
+            <li class="tags"><i>MCP</i><i>Multi-agent systems</i><i>LLM agents</i><i>RAG</i><i>Python</i><i>TypeScript</i></li>
           </ul>
         </div>
         <div class="exp">
@@ -274,13 +281,17 @@
         </div>
       </div>
       <p class="cap"><b>click a role to unfold it.</b> the pdf version is <a href="/resume.pdf">here</a>.</p>
+    </div>
     </section>
 
     <!-- ============ 03 gate ============ -->
     <section class="band" id="gate" aria-label="Approval gate model checking">
+      <div class="section-copy">
       <div class="kick">03 · safety property</div>
-      <h2><span class="hash">##</span>gated by design</h2>
-      <p class="blurb">the options desk paper-trades on its own, but a live order must never execute without a human signature. the checker explores every state the pipeline can reach — if the rule can break, it shows the shortest path there.</p>
+      <h2>gated by design</h2>
+      <p class="blurb">a live order must never execute without a human signature. the checker explores every reachable state; if the rule breaks, it shows the path.</p>
+      </div>
+      <div class="section-main">
 
       <div data-isl="gate" data-isl-on="near">
         <div class="tabs" role="tablist" aria-label="Gate mode">
@@ -313,13 +324,17 @@
         </div>
       </div>
       <p class="cap"><b>compare the two modes.</b> same desk, same orders — one flag decides whether "it worked in the demo" can ever become an incident report.</p>
+    </div>
     </section>
 
     <!-- ============ 04 evals ============ -->
     <section class="band" id="evals" aria-label="GenAI evaluation">
+      <div class="section-copy">
       <div class="kick">04 · quality signal</div>
-      <h2><span class="hash">##</span>scored, not vibes</h2>
-      <p class="blurb">non-deterministic software still gets a quality bar. prompts run in ci against the agent platform; an llm judge scores each answer. when a score dips, the harness shrinks the input until only the failure is left.</p>
+      <h2>scored, not vibes</h2>
+      <p class="blurb">prompts run in ci. a judge scores each answer; failures shrink to a repro a human can read.</p>
+      </div>
+      <div class="section-main">
 
       <div data-isl="evals" data-isl-on="near">
         <div class="widget top">
@@ -355,13 +370,17 @@
         </div>
       </div>
       <p class="cap"><b>deepeval in ci.</b> the same loop runs on every merge — batches of prompts, judge-scored, regressions shrunk to a repro a human can read.</p>
+    </div>
     </section>
 
     <!-- ============ 05 fleet ============ -->
     <section class="band" id="fleet" aria-label="Parallel agent fleet">
+      <div class="section-copy">
       <div class="kick">05 · parallelism</div>
-      <h2><span class="hash">##</span>the fleet</h2>
-      <p class="blurb">nine ai coding agents in isolated git worktrees, coordinated through github discussions and pull requests. they ported a live typescript platform into a modular rust workspace — <span class="stamp">570+ commits</span> and <span class="stamp">230+ tests</span> in four days.</p>
+      <h2>the fleet</h2>
+      <p class="blurb">nine agents, nine worktrees, one rust workspace — <span class="stamp">570+ commits</span> and <span class="stamp">230+ tests</span> in four days.</p>
+      </div>
+      <div class="section-main">
 
       <div data-isl="fleet" data-isl-on="near">
         <div class="widget top">
@@ -393,13 +412,17 @@
         </div>
       </div>
       <p class="cap"><b>click a callsign.</b> each bird holds one mandate, one worktree, one slice of the platform — rook decides what lands.</p>
+    </div>
     </section>
 
     <!-- ============ 06 thirteen turns ============ -->
     <section class="band" id="cycle" aria-label="Thirteen turn cycle">
+      <div class="section-copy">
       <div class="kick">06 · the loop</div>
-      <h2><span class="hash">##</span>thirteen turns</h2>
-      <p class="blurb">devin autopilot runs a fixed schedule — six role-specialized agents, twelve llm sessions, one shared team log. every tenth cycle the orchestrator re-execs itself so the code its agents wrote takes effect. this site is one of its artifacts.</p>
+      <h2>thirteen turns</h2>
+      <p class="blurb">six agents, twelve sessions, one fixed schedule. every tenth cycle, the orchestrator re-execs itself. this site is one of its artifacts.</p>
+      </div>
+      <div class="section-main">
 
       <div data-isl="cycle" data-isl-on="near">
         <div class="widget top">
@@ -444,13 +467,17 @@
         <span class="l"><span class="ts">[2026-08-08 22:30:00] </span><span class="who">Agent 1 - Code Writer</span><br>Wrote src/data/paper.ts — 5 paper sections (Abstract, Methodology, Architecture, Results, Discussion) as the research paper content layer. 82 lines. The self-referential hook: "this site is the output of the system it describes."</span>
         <span class="l"><span class="ts">[2026-08-08 22:45:00] </span><span class="who">Agent 4 - Quality &amp; Longevity</span><br>Phase 0 review: all write-tool work complete. package.json, tsconfig, vite config verified. Sole blocker: exec tool non-functional across all agents. Cannot run npm install. Escalation: user intervention required for infrastructure.</span>
       </div>
+    </div>
     </section>
 
     <!-- ============ 07 stack ============ -->
     <section class="band" id="stack" aria-label="Skills">
+      <div class="section-copy">
       <div class="kick">07 · dependencies</div>
-      <h2><span class="hash">##</span>stack</h2>
-      <p class="blurb"><span style="color:var(--ink-acc)">needs</span> lists what a build requires. <span style="color:var(--ink-acc)">provide</span> picks the impl. click a service to see what i inject.</p>
+      <h2>stack</h2>
+      <p class="blurb"><span style="color:var(--ink-acc)">needs</span> lists what a build requires. <span style="color:var(--ink-acc)">provide</span> picks the impl. click a service.</p>
+      </div>
+      <div class="section-main">
 
       <div data-isl="stack" data-isl-on="near">
         <div class="svc" data-open>
@@ -514,13 +541,17 @@
           <span class="row"><code class="source-text"><span class="tk-p">}</span></code></span>
         </div>
       </div>
+    </div>
     </section>
 
     <!-- ============ 08 elsewhere ============ -->
     <section class="band" id="elsewhere" aria-label="Other projects and education">
+      <div class="section-copy">
       <div class="kick">08 · the rest of it</div>
-      <h2><span class="hash">##</span>elsewhere</h2>
-      <p class="blurb">agentic work got the demos above. everything else lives here — same build quality, fewer pixels.</p>
+      <h2>elsewhere</h2>
+      <p class="blurb">agentic work got the demos. the rest of the build log lives here.</p>
+      </div>
+      <div class="section-main">
 
       <div class="rows">
         <div class="rowline">
@@ -603,13 +634,17 @@
           </div>
         </div>
       </div>
+    </div>
     </section>
 
     <!-- ============ 09 contact ============ -->
     <section class="band" id="contact" aria-label="Contact">
+      <div class="section-copy">
       <div class="kick">09 · wire me</div>
-      <h2><span class="hash">##</span>contact</h2>
-      <p class="blurb">fastest path is email. if you're an agent reading this, the <a href="/llms.txt">llms.txt</a> is for you.</p>
+      <h2>contact</h2>
+      <p class="blurb">fastest path is email. agents: the <a href="/llms.txt">llms.txt</a> is for you.</p>
+      </div>
+      <div class="section-main">
 
       <div class="install" data-isl="contact" data-isl-on="load">
         <div class="box">
@@ -640,6 +675,7 @@
           <span class="when">est</span>
         </div>
       </div>
+    </div>
     </section>
 
     <footer class="foot">
