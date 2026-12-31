@@ -1,0 +1,47 @@
+# Thomas Powell
+
+> AI engineer at SAS (Customer Intelligence 360, Evolving AI team) in
+> Charlotte, NC. Builds multi-agent systems that run unattended, GenAI
+> quality tooling on DeepEval/LLM-as-a-judge, and cloud infrastructure.
+> B.S. Computer Science (Data Science), UNC Charlotte, 3.95 GPA, May 2026.
+
+## identity
+- name: Thomas Powell (Thomas Walker Powell)
+- email: thomas.walker.powell@gmail.com
+- phone: (919) 593-8731
+- site: https://thomaspowell.dev
+- github: https://github.com/Thpow
+- linkedin: https://www.linkedin.com/in/twpow/
+
+## work (SAS, 4+ years)
+- designed CI360's multi-agent orchestration: a supervisor agent reads
+  natural-language requests and delegates to specialized sub-agents that
+  operate the platform through its APIs; built the AI-first sandbox UI and
+  a RAG documentation agent (chunking + reranking).
+- set the team's GenAI quality strategy on DeepEval — LLM-as-a-judge in CI.
+- enterprise Selenium Grid on k8s/helm: 100+ parallel tests, ~70% faster.
+- QA infra in Terraform/DevContainers: ~90% faster setup, ~95% automated.
+- SplitStation (Flask + Split.io): 100% QA adoption, zero incidents.
+- internal CI360 CLI (Python/Click): ~80% less API time, 50+ devs adopted.
+
+## agent fleets (personal)
+- devin autopilot: six role-specialized agents on 12 LLM sessions, fixed
+  13-turn cycle, self-restarting — built this site autonomously.
+- 9-agent fleet ported a TypeScript platform to Rust: 570+ commits,
+  230+ tests, 4 days.
+- multi-agent trading desk (researcher/analyst/trader/risk) with a hard
+  human-approval gate on every live order: 500+ commits, 370+ tests, 2 days.
+
+## stack
+python · typescript · rust · sql · java · swift | multi-agent
+orchestration · acp/json-rpc · rag · deepeval · prompt engineering |
+aws · azure · docker · k8s · helm · terraform · github actions |
+react · next · qwik · flask · axum · postgres
+
+## awards
+second place + golden hack award, unc charlotte axehack 2024
+(spotify playlist builder). swift paper-trading app on the app store.
+
+## files
+- resume: https://thomaspowell.dev/resume.pdf
+- sitemap: https://thomaspowell.dev/sitemap.xml
