@@ -120,9 +120,6 @@ try {
   await evaluate("document.querySelector('[data-isl=\"hero-tabs\"] [data-tab=\"agent\"]').click()");
   assert("hero agent tab switches panels", await evaluate("!document.querySelector('[data-isl=\"hero-tabs\"] [data-panel=\"agent\"]').hidden && document.querySelector('[data-isl=\"hero-tabs\"] [data-panel=\"human\"]').hidden"));
 
-  await evaluate("document.querySelector('[data-isl=\"metric-tabs\"] [data-tab=\"fleets\"]').click()");
-  assert("metric tabs switch to fleet metrics", await evaluate("!document.querySelector('[data-isl=\"metric-tabs\"] [data-panel=\"fleets\"]').hidden && document.querySelector('[data-isl=\"metric-tabs\"] [data-panel=\"work\"]').hidden"));
-
   await evaluate("document.querySelector('#work').scrollIntoView({behavior:'instant'})");
   await sleep(500);
   await evaluate("document.querySelectorAll('[data-isl=\"work\"] [data-acc]')[1].click()");
@@ -151,7 +148,7 @@ try {
   await evaluate("document.querySelector('#fleet').scrollIntoView({behavior:'instant'})");
   assert("fleet island hydrates near viewport", await waitFor("!!document.querySelector('[data-isl=\"fleet\"]').dataset.islReady"));
   await evaluate("document.querySelector('[data-bird=\"7\"]').click()");
-  assert("fleet detail switches to ROOK", await evaluate("document.querySelector('[data-d-out]').textContent.includes('38 prs merged')"));
+  assert("fleet detail switches to ROOK", await evaluate("document.querySelector('[data-d-out]').textContent.includes('merge arbitration')"));
 
   await evaluate("document.querySelector('#cycle').scrollIntoView({behavior:'instant'})");
   assert("cycle island hydrates near viewport", await waitFor("!!document.querySelector('[data-isl=\"cycle\"]').dataset.islReady"));

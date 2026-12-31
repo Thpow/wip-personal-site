@@ -382,15 +382,15 @@ function initEvals(root) {
 }
 
 const FLEET = [
-  ["KESTREL", "typed spatial core — geometry, projections, indexing", "fleet/kestrel-core", "94 commits · 61 tests"],
-  ["MAGPIE", "plugin sdk + runtime — host ABI, capability gates", "fleet/magpie-sdk", "71 commits · 38 tests"],
-  ["HERON", "streaming ingestion — sources, parsers, backpressure", "fleet/heron-ingest", "88 commits · 44 tests"],
-  ["OTTER", "persistence — postgres, migrations, spatial indexes", "fleet/otter-store", "62 commits · 29 tests"],
-  ["FINCH", "realtime api — axum http + websocket fan-out", "fleet/finch-api", "83 commits · 21 tests"],
-  ["LARK", "wasm bindings — browser client parity", "fleet/lark-wasm", "47 commits · 12 tests"],
-  ["WREN", "integration tests — cross-workspace fixtures", "fleet/wren-tests", "55 commits · 25 tests"],
-  ["ROOK", "review + merge — pr triage, conflict arbitration", "fleet/rook-review", "38 prs merged"],
-  ["JAY", "docs + diagrams — workspace guide, module maps", "fleet/jay-docs", "32 commits"],
+  ["KESTREL", "typed spatial core — geometry, projections, indexing", "fleet/kestrel-core", "typed core landed"],
+  ["MAGPIE", "plugin sdk + runtime — host ABI, capability gates", "fleet/magpie-sdk", "sdk runtime landed"],
+  ["HERON", "streaming ingestion — sources, parsers, backpressure", "fleet/heron-ingest", "ingestion fabric landed"],
+  ["OTTER", "persistence — postgres, migrations, spatial indexes", "fleet/otter-store", "persistence layer landed"],
+  ["FINCH", "realtime api — axum http + websocket fan-out", "fleet/finch-api", "realtime api landed"],
+  ["LARK", "wasm bindings — browser client parity", "fleet/lark-wasm", "wasm parity landed"],
+  ["WREN", "integration tests — cross-workspace fixtures", "fleet/wren-tests", "cross-workspace gates"],
+  ["ROOK", "review + merge — pr triage, conflict arbitration", "fleet/rook-review", "merge arbitration"],
+  ["JAY", "docs + diagrams — workspace guide, module maps", "fleet/jay-docs", "workspace guide landed"],
 ];
 
 function initFleet(root) {

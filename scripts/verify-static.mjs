@@ -25,7 +25,7 @@ for (const asset of ["assets/ink.css", "assets/site.js", "assets/fonts/Anton-400
 check("no Qwik runtime in output", !html.includes("qwik") && !html.includes("q-"), "The output should be hand-authored static HTML plus assets/site.js.");
 check("JSON-LD Person block present", html.includes('"@type":"Person"') && html.includes('"name":"Thomas Powell"'), "Keep the Person structured-data block in index.html.");
 check("canonical present", html.includes('rel="canonical" href="https://thomaspowell.dev/"'), "The canonical URL must point at https://thomaspowell.dev/.");
-check("island hooks present", (html.match(/data-isl=/g) || []).length >= 9, "The static markup should expose the vanilla island hooks.");
+check("island hooks present", (html.match(/data-isl=/g) || []).length >= 8, "The static markup should expose the vanilla island hooks.");
 
 for (const match of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) {
   try {

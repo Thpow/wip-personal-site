@@ -20,18 +20,18 @@
   harness, built the AI-first sandbox UI, and shipped a RAG documentation
   agent (chunking + reranking) as an MCP-aligned tool.
 - set the team's GenAI quality strategy on DeepEval — LLM-as-a-judge in CI.
-- enterprise Selenium Grid on k8s/helm: 100+ parallel tests, ~70% faster.
-- QA infra in Terraform/DevContainers: ~90% faster setup, ~95% automated.
-- SplitStation (Flask + Split.io): 100% QA adoption, zero incidents.
-- internal CI360 CLI (Python/Click): ~80% less API time, 50+ devs adopted.
+- enterprise Selenium Grid on k8s/helm with parallel browser execution.
+- QA infra in Terraform/DevContainers used across teams.
+- SplitStation (Flask + Split.io): production segment management adopted across QA.
+- internal CI360 CLI (Python/Click), adopted across the team.
 
 ## agent fleets (personal)
 - devin autopilot: six role-specialized agents on 12 LLM sessions, fixed
   13-turn cycle, self-restarting — built this site autonomously.
-- 9-agent fleet ported a TypeScript platform to Rust: 570+ commits,
-  230+ tests, 4 days.
+- 9-agent fleet ported a TypeScript platform to a modular Rust workspace
+  in four days.
 - multi-agent trading desk (researcher/analyst/trader/risk) with a hard
-  human-approval gate on every live order: 500+ commits, 370+ tests, 2 days.
+  human-approval gate on every live order.
 
 ## stack
 python · typescript · rust · sql · java · swift | multi-agent
@@ -44,7 +44,7 @@ react · next · qwik · flask · axum · postgres
 - slimefun-fabric: server-side Fabric port of Slimefun4 + 36 addons,
   data-driven engine, DataLint + GameTest suite.
 - lantern-deep: prize-winning dungeon crawler built and iterated fully
-  autonomously by AI agents (46/105).
+  autonomously by AI agents.
 - tollgate402: open agentic x402 commerce + Base USDC receipt workbench.
 - bytex: event-driven .NET algorithmic trading engine with deterministic
   fixed-point money and multi-exchange adapters.
