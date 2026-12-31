@@ -1,11 +1,18 @@
 # https://developers.cloudflare.com/pages/platform/headers/
 
-/*service-worker.js
-  Cache-Control: no-store
-  Content-Type: application/javascript
+/*
   X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-/build/*
+/assets/fonts/*
   Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
+
 /assets/*
-  Cache-Control: public, max-age=31536000, s-maxage=31536000, immutable
+  Cache-Control: public, max-age=3600, s-maxage=86400
+
+/resume.pdf
+  Cache-Control: public, max-age=3600, s-maxage=86400
+
+/og.png
+  Cache-Control: public, max-age=86400, s-maxage=604800
