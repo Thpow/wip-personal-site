@@ -22,3 +22,5 @@ npm run deploy    # verify, then deploy dist/ with Wrangler
 ```
 
 `index.html` is the source of truth. Keep it readable without JavaScript; `assets/site.js` should only hydrate the interactive demos.
+
+Historical documentation for the abandoned Qwik/Three.js “Digital Monolith” experiment lives in `docs/legacy-monolith/`; it is reference material, not the current architecture.
