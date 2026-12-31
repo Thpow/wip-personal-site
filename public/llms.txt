@@ -24,6 +24,10 @@
 - QA infrastructure in Terraform/DevContainers used across teams.
 - SplitStation (Flask + Split.io): production segment management adopted across QA.
 - internal CI360 CLI (Python/Click), adopted across the team.
+- SAS 360 Agent Harness: current MCP-first harness exposing CI360 microservice
+  APIs as tools to Claude Sonnet 5.5 for natural-language execution of
+  end-to-end workflows, with token-scoped permissions keeping agent actions
+  within the operator's authorized access.
 
 ## agentic systems (personal)
 - Devin Autopilot: autonomous software-engineering system of role-specialized
