@@ -243,7 +243,7 @@
         <div class="exp" data-open>
           <button class="rowline" aria-expanded="true" data-acc>
             <span class="what"><span class="mark">▾</span>Associate Software Engineer, Customer Intelligence 360 (Evolving AI Team)
-              <span class="sub">SAS · Cary, NC — Agentic AI for the Customer Intelligence 360 platform — a supervisor agent that reads plain-language requests and delegates to specialized sub-agents.</span>
+              <span class="sub">SAS · Cary, NC — MCP-first agentic AI for Customer Intelligence 360; previously supervisor/sub-agent orchestration.</span>
             </span>
             <span class="when">Oct 2026 - Present</span>
           </button>
@@ -489,7 +489,7 @@
           <div class="svc-body">
             <div style="font-size:11.5px;color:var(--ink-faint);margin-top:0.5em">Multi-agent orchestration, LLM agent engineering, and GenAI quality evaluation.</div>
             <div class="chips">
-              <span class="chip">Multi-Agent Orchestration</span><span class="chip">LLM Agents &amp; Tool Use</span><span class="chip">Agent Client Protocol</span><span class="chip">Retrieval-Augmented Generation</span><span class="chip">DeepEval</span><span class="chip">LLM-as-a-Judge Evaluation</span><span class="chip">Prompt Engineering</span><span class="chip">scikit-learn</span><span class="chip">pandas</span>
+              <span class="chip">Multi-Agent Orchestration</span><span class="chip">Model Context Protocol (MCP)</span><span class="chip">LLM Agents &amp; Tool Use</span><span class="chip">Agent Client Protocol</span><span class="chip">Retrieval-Augmented Generation</span><span class="chip">DeepEval</span><span class="chip">LLM-as-a-Judge Evaluation</span><span class="chip">Prompt Engineering</span><span class="chip">scikit-learn</span><span class="chip">pandas</span>
             </div>
           </div>
         </div>
@@ -555,67 +555,81 @@
 
       <div class="rows">
         <div class="rowline">
-          <span class="what"><span class="mark">▸</span>Agentic Skill Demo
-            <span class="sub">A/B evaluation harness that measures the impact of curated skills on AI coding agents.<span class="acc-note"> — Repeatable A/B evidence for agent skill curation</span></span>
-            <span class="tags"><i>Python</i><i>Agent Client Protocol</i></span>
+          <span class="what"><span class="mark">▸</span><a class="project-link" href="https://github.com/Thpow/agentic-skill-demo">Agentic Skill Demo</a>
+            <span class="sub">Runs one prompt through two parallel agent sessions on identical sandboxes, comparing tokens, cost, time, diffs, and test results in a live streaming UI.</span>
+            <span class="tags"><i>Python</i><i>Agent Client Protocol</i><i>A/B evals</i></span>
           </span>
-          <span class="when">ai</span>
+          <span class="when">agents</span>
         </div>
         <div class="rowline">
-          <span class="what"><span class="mark">▸</span>ARIT — AI Music-Video Editor
-            <span class="sub">Turns a song and raw footage into a beat-synced montage via collaborating vision, lyric, editor, and critic agents.<span class="acc-note"> — Automated beat-synced music-video generation</span></span>
-            <span class="tags"><i>Python</i><i>FastAPI</i><i>FFmpeg</i><i>Whisper</i><i>Vision LLMs</i><i>Embeddings</i></span>
+          <span class="what"><span class="mark">▸</span><a class="project-link" href="https://github.com/Thpow/lantern-deep">Lantern Deep</a>
+            <span class="sub">Dungeon crawler built and iterated fully autonomously by AI agents for a make.fun competition — prize-winning, 46/105.</span>
+            <span class="tags"><i>JavaScript</i><i>Autonomous agents</i><i>Game loop</i></span>
           </span>
-          <span class="when">ai</span>
+          <span class="when">agents</span>
+        </div>
+        <div class="rowline">
+          <span class="what"><span class="mark">▸</span><a class="project-link" href="https://github.com/Thpow/tollgate402">Tollgate402</a>
+            <span class="sub">Open agentic x402 commerce and Base USDC receipt workbench — Open Agentic Web Challenge hackathon entry.</span>
+            <span class="tags"><i>JavaScript</i><i>x402</i><i>Base</i><i>USDC</i></span>
+          </span>
+          <span class="when">x402</span>
+        </div>
+        <div class="rowline">
+          <span class="what"><span class="mark">▸</span><a class="project-link" href="https://github.com/Thpow/slimefun-fabric">Slimefun Fabric</a>
+            <span class="sub">Server-side Fabric port of Slimefun4 + 36 addons for Minecraft 26.3 — data-driven engine, mechanics runtime, DataLint + GameTest suite.</span>
+            <span class="tags"><i>Java</i><i>Fabric</i><i>Data-driven runtime</i><i>GameTest</i></span>
+          </span>
+          <span class="when">systems</span>
         </div>
         <div class="rowline">
           <span class="what"><span class="mark">▸</span>MutaCrypt
-            <span class="sub">Evolutionary strategy lab that breeds trading strategies with LLM-guided mutation.<span class="acc-note"> — Interactive evolutionary strategy research lab</span></span>
+            <span class="sub">Evolutionary strategy lab that breeds 500 strategies with a vectorized backtester and LLM-guided mutation, shown as a live phylogeny tree.</span>
             <span class="tags"><i>Rust</i><i>Axum</i><i>Rayon</i><i>Next.js</i><i>Three.js</i></span>
           </span>
           <span class="when">ai</span>
         </div>
         <div class="rowline">
           <span class="what"><span class="mark">▸</span>XRPL Market Maker
-            <span class="sub">DEX market-making bot delivered in gated phases from read-only logging to a mainnet gate.<span class="acc-note"> — Phase-gated mainnet readiness</span></span>
+            <span class="sub">DEX bot built in gated phases — read-only logger, paper simulator, testnet executor, mainnet gate — with automated reporting.</span>
             <span class="tags"><i>TypeScript</i><i>Vitest</i><i>SQLite</i></span>
           </span>
-          <span class="when">devtools</span>
+          <span class="when">finance</span>
         </div>
         <div class="rowline">
-          <span class="what"><span class="mark">▸</span>FDA Drug Database Modernization
-            <span class="sub">Containerized, reproducible SQL environment joining FDA drug datasets.<span class="acc-note"> — Reproducible modernized FDA data environment</span></span>
-            <span class="tags"><i>MySQL</i><i>Docker</i><i>Jupyter</i></span>
+          <span class="what"><span class="mark">▸</span><a class="project-link" href="https://github.com/Thpow/bytex">ByteX</a>
+            <span class="sub">Event-driven .NET algorithmic trading engine — write once, run unchanged in backtest, paper, and live trading with deterministic fixed-point money.</span>
+            <span class="tags"><i>.NET</i><i>Algorithmic trading</i><i>Event-driven</i></span>
           </span>
-          <span class="when">devtools</span>
+          <span class="when">finance</span>
         </div>
         <div class="rowline">
           <span class="what"><span class="mark">▸</span>Spotify Playlist Builder <span class="stamp paper">2nd · golden hack</span>
-            <span class="sub">Swipe-based playlist web app built at UNC Charlotte AxeHack 2024 — Second Place and Golden Hack Award.<span class="acc-note"> — Second Place and Golden Hack Award, AxeHack 2024</span></span>
+            <span class="sub">Swipe-based playlist web app built at UNC Charlotte AxeHack 2024 — Second Place and Golden Hack Award.</span>
             <span class="tags"><i>Python</i><i>Flask</i><i>JavaScript</i><i>Spotify API</i></span>
           </span>
           <span class="when">web</span>
         </div>
         <div class="rowline">
-          <span class="what"><span class="mark">▸</span>CommonCare
-            <span class="sub">Team-built healthcare app for appointment booking and biomarker trend tracking.<span class="acc-note"> — Working healthcare app deployed to production hosts</span></span>
-            <span class="tags"><i>React</i><i>Vite</i><i>Flask</i><i>PostgreSQL</i></span>
-          </span>
-          <span class="when">web</span>
-        </div>
-        <div class="rowline">
           <span class="what"><span class="mark">▸</span>Paper Trading Competition App
-            <span class="sub">Mobile app for simulated stock trading competitions, deployed to App Store.<span class="acc-note"> — Real-time market data</span></span>
+            <span class="sub">Mobile app for simulated stock trading competitions with real-time market data, deployed to the App Store.</span>
             <span class="tags"><i>Swift</i><i>Python</i><i>REST APIs</i><i>Market Data APIs</i></span>
           </span>
           <span class="when">mobile</span>
         </div>
         <div class="rowline">
+          <span class="what"><span class="mark">▸</span>Health &amp; Data Systems
+            <span class="sub">FDA drug-database modernization in MySQL/Docker plus CommonCare, a React/Flask/PostgreSQL app for booking and biomarker trends.</span>
+            <span class="tags"><i>MySQL</i><i>Docker</i><i>React</i><i>Flask</i><i>PostgreSQL</i></span>
+          </span>
+          <span class="when">data</span>
+        </div>
+        <div class="rowline">
           <span class="what"><span class="mark">▸</span>Data Science &amp; Algorithmic Trading
-            <span class="sub">A collection of quantitative and machine-learning studies in finance and people analytics.<span class="acc-note"> — Portfolio of applied data-science and quant work</span></span>
+            <span class="sub">S&amp;P 500 return regression, ticker clustering, people analytics, and IMC Prosperity 2025 algorithmic trading studies.</span>
             <span class="tags"><i>Python</i><i>pandas</i><i>scikit-learn</i><i>Regression</i></span>
           </span>
-          <span class="when">devtools</span>
+          <span class="when">research</span>
         </div>
       </div>
 

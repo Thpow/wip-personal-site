@@ -16,8 +16,9 @@
 ## work (SAS, 4+ years)
 - designed CI360's multi-agent orchestration: a supervisor agent reads
   natural-language requests and delegates to specialized sub-agents that
-  operate the platform through its APIs; built the AI-first sandbox UI and
-  a RAG documentation agent (chunking + reranking).
+  operate the platform through its APIs; migrated the design to an MCP-first
+  harness, built the AI-first sandbox UI, and shipped a RAG documentation
+  agent (chunking + reranking) as an MCP-aligned tool.
 - set the team's GenAI quality strategy on DeepEval — LLM-as-a-judge in CI.
 - enterprise Selenium Grid on k8s/helm: 100+ parallel tests, ~70% faster.
 - QA infra in Terraform/DevContainers: ~90% faster setup, ~95% automated.
@@ -34,9 +35,20 @@
 
 ## stack
 python · typescript · rust · sql · java · swift | multi-agent
-orchestration · acp/json-rpc · rag · deepeval · prompt engineering |
+orchestration · model context protocol (mcp) · acp/json-rpc · rag ·
+  deepeval · prompt engineering |
 aws · azure · docker · k8s · helm · terraform · github actions |
 react · next · qwik · flask · axum · postgres
+
+## current public github
+- slimefun-fabric: server-side Fabric port of Slimefun4 + 36 addons,
+  data-driven engine, DataLint + GameTest suite.
+- lantern-deep: prize-winning dungeon crawler built and iterated fully
+  autonomously by AI agents (46/105).
+- tollgate402: open agentic x402 commerce + Base USDC receipt workbench.
+- bytex: event-driven .NET algorithmic trading engine with deterministic
+  fixed-point money and multi-exchange adapters.
+- agentic-skill-demo: A/B harness comparing parallel AI coding-agent runs.
 
 ## awards
 second place + golden hack award, unc charlotte axehack 2024

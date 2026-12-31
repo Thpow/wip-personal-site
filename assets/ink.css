@@ -1564,3 +1564,27 @@ section[id] {
     font-size: 11px;
   }
 }
+
+.rowline .what a.project-link {
+  color: var(--ink-text);
+  border-bottom: 1px dotted var(--ink-faint);
+}
+.rowline .what a.project-link:hover {
+  color: var(--ink-acc);
+  border-bottom-color: var(--ink-acc);
+  text-decoration: none;
+}
+
+@media (max-width: 560px) {
+  .rd-rail nav a[data-sec="top"] {
+    display: none;
+  }
+  .install .copy {
+    position: static;
+    display: block;
+    margin: 8px 8px 0 auto;
+  }
+  .install .box .cmd {
+    padding-right: 1.1em;
+  }
+}
