@@ -102,6 +102,7 @@ cloudflare | react · next.js · flask · axum · postgres · mysql · sqlite
 
 ## files
 - projects appendix: https://thomaspowell.dev/projects/
+- writing archive: https://thomaspowell.dev/writing/
 - architecture note: https://thomaspowell.dev/writing/token-scoped-mcp-agent-harness/
 - evaluation note: https://thomaspowell.dev/writing/evaluating-llm-systems-in-ci/
 - resume: https://thomaspowell.dev/resume.pdf
