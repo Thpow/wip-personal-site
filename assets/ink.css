@@ -1659,26 +1659,6 @@ section[id] {
   padding: 1em;
   white-space: pre;
 }
-.seo-doc figure.diagram {
-  background: rgba(10, 16, 10, 0.72);
-  border: 1px solid rgba(64, 96, 64, 0.35);
-  border-radius: 6px;
-  margin: 1.6em 0;
-  padding: 0.8em;
-}
-.seo-doc figure.diagram img {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: #070a07;
-  border-radius: 4px;
-}
-.seo-doc figure.diagram figcaption {
-  color: var(--ink-faint);
-  font-size: 12px;
-  line-height: 1.55;
-  margin-top: 0.8em;
-}
 .seo-doc .project-links {
   display: flex;
   flex-wrap: wrap;
