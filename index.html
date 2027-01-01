@@ -153,7 +153,7 @@
           <ul class="exp-body" hidden>
             <li>Set the team's GenAI quality approach on DeepEval — a CI/CD setup that runs batches of prompts against the agentic platform and scores responses with LLM-as-a-judge metrics</li>
             <li>Deployed an enterprise Selenium Grid (QEGRID) on Kubernetes/Helm with parallel browser execution, plus QA infrastructure on AWS built with Terraform and DevContainers used across teams</li>
-            <li>Shipped SplitStation (Flask, Split.io) for production deployment segments — adopted across QA with zero incidents — and built an internal CI360 CLI (Python/Click) adopted across the team</li>
+            <li>Shipped SplitStation (Flask, Split.io) for production deployment segments — adopted across QA — and built an internal CI360 CLI (Python/Click) adopted across the team</li>
             <li class="tags"><i>DeepEval</i><i>LLM-as-a-judge</i><i>Kubernetes</i><i>Helm</i><i>AWS</i><i>Terraform</i><i>DevContainers</i><i>GitHub Actions</i><i>Flask</i><i>Selenium</i><i>Split.io</i><i>CloudFormation</i><i>Python</i><i>Click</i></li>
           </ul>
         </div>
@@ -222,7 +222,7 @@
       <div class="section-copy">
       <div class="kick">03 · quality signal</div>
       <h2>scored, not vibes</h2>
-      <p class="blurb">prompts run in ci. a judge scores each answer; failures shrink to a repro a human can read.</p>
+      <p class="blurb">a stylized evaluation harness: scenario batches, judge scores, and failures a human can inspect.</p>
       </div>
       <div class="section-main">
 
@@ -259,7 +259,7 @@
           <span class="row"><code class="source-text"><span class="tk-p">}</span></code></span>
         </div>
       </div>
-      <p class="cap"><b>deepeval in ci.</b> the same loop runs on every merge — batches of prompts, judge-scored, regressions shrunk to a repro a human can read.</p>
+      <p class="cap"><b>illustrative deepeval loop.</b> read the <a href="/writing/evaluating-llm-systems-in-ci/">public evaluation note</a> for the architecture-level version without proprietary prompts or datasets.</p>
     </div>
     </section>
 
@@ -445,7 +445,7 @@
 
       <div class="rows">
         <div class="rowline">
-          <span class="what"><span class="mark">▸</span>SAS 360 Agent Harness
+          <span class="what"><span class="mark">▸</span><a class="project-link" href="/writing/token-scoped-mcp-agent-harness/">SAS 360 Agent Harness</a>
             <span class="sub">Internal MCP-first harness exposing CI360 microservice APIs as tools to Claude Sonnet 5.5 for natural-language execution of end-to-end workflows; token-scoped permissions keep agent actions within the operator's authorized access.</span>
             <span class="tags"><i>MCP</i><i>LLM agents</i><i>REST APIs</i><i>Microservices</i><i>IAM</i></span>
           </span>
