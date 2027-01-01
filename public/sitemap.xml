@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://thomaspowell.dev/</loc>
     <lastmod>2027-01-01</lastmod>
@@ -23,12 +23,22 @@
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://thomaspowell.dev/diagrams/token-scoped-mcp-harness.png</image:loc>
+      <image:title>Token-scoped MCP agent harness architecture</image:title>
+      <image:caption>Public architecture sketch of capability and authorization boundaries for an enterprise MCP agent harness.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://thomaspowell.dev/writing/evaluating-llm-systems-in-ci/</loc>
     <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://thomaspowell.dev/diagrams/llm-eval-ci-loop.png</image:loc>
+      <image:title>LLM evaluation CI loop</image:title>
+      <image:caption>Public evaluation-loop sketch for scenario datasets, artifacts, narrow judges, CI evidence, and human rubric review.</image:caption>
+    </image:image>
   </url>
   <url>
     <loc>https://thomaspowell.dev/resume.pdf</loc>

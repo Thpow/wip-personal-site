@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Token-scoped MCP agent harness architecture</title>
+  <desc id="desc">Public architecture sketch showing an operator request flowing through an agent harness, typed MCP capability tools, and existing microservice authorization.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8fd99a"/>
+    </marker>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#142014" stroke-width="1" opacity="0.55"/>
+    </pattern>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .title{font:56px 'Arial Narrow Bold',Impact,sans-serif;fill:#edf4ea;letter-spacing:-1.5px}
+      .subtitle,.label,.small{font:16px 'IBM Plex Mono',ui-monospace,monospace;fill:#849181}
+      .box-title{font:700 19px 'IBM Plex Mono',ui-monospace,monospace;fill:#edf4ea}
+      .box-copy{font:14px 'IBM Plex Mono',ui-monospace,monospace;fill:#aebba9}
+      .stamp{font:700 13px 'IBM Plex Mono',ui-monospace,monospace;fill:#8fd99a;letter-spacing:2px}
+      .arrow{stroke:#8fd99a;stroke-width:2.2;fill:none;marker-end:url(#arrow)}
+      .arrow-label{font:12px 'IBM Plex Mono',ui-monospace,monospace;fill:#8fd99a}
+      .box{fill:#0d120d;stroke:#2c4430;stroke-width:1.5}
+      .soft{fill:#101910;stroke:#3d7a4c;stroke-width:1.5}
+    </style>
+  </defs>
+
+  <rect width="1200" height="675" fill="#070a07"/>
+  <rect width="1200" height="675" fill="url(#grid)" opacity="0.55"/>
+  <rect x="28" y="28" width="1144" height="619" rx="18" fill="none" stroke="#1e281e" stroke-width="2"/>
+
+  <text x="60" y="82" class="title">TOKEN-SCOPED MCP HARNESS</text>
+  <text x="62" y="112" class="subtitle">public architecture sketch · capability boundaries, not internal topology</text>
+
+  <rect x="285" y="145" width="850" height="280" rx="16" fill="rgba(13,18,13,0.35)" stroke="#3d7a4c" stroke-dasharray="7 7"/>
+  <text x="305" y="171" class="stamp">TOKEN-SCOPED EXECUTION BOUNDARY</text>
+
+  <!-- operator -->
+  <rect x="60" y="210" width="180" height="145" rx="12" class="box"/>
+  <text x="82" y="244" class="box-title">OPERATOR</text>
+  <text x="82" y="274" class="box-copy">natural-language</text>
+  <text x="82" y="296" class="box-copy">request</text>
+  <text x="82" y="330" class="small">user authority</text>
+
+  <!-- harness -->
+  <rect x="310" y="210" width="210" height="145" rx="12" class="soft"/>
+  <text x="332" y="244" class="box-title">AGENT HARNESS</text>
+  <text x="332" y="274" class="box-copy">orchestrates steps</text>
+  <text x="332" y="296" class="box-copy">validates arguments</text>
+  <text x="332" y="318" class="box-copy">preserves errors</text>
+
+  <!-- mcp -->
+  <rect x="590" y="210" width="230" height="145" rx="12" class="soft"/>
+  <text x="612" y="244" class="box-title">MCP CAPABILITY SURFACE</text>
+  <text x="612" y="274" class="box-copy">typed tools</text>
+  <text x="612" y="296" class="box-copy">narrow contracts</text>
+  <text x="612" y="318" class="box-copy">explicit outcomes</text>
+
+  <!-- services -->
+  <rect x="890" y="210" width="245" height="145" rx="12" class="soft"/>
+  <text x="912" y="244" class="box-title">MICROSERVICE APIs</text>
+  <text x="912" y="274" class="box-copy">product capabilities</text>
+  <text x="912" y="296" class="box-copy">existing authorization</text>
+  <text x="912" y="318" class="box-copy">system of record</text>
+
+  <!-- arrows -->
+  <path d="M242 281 H300" class="arrow"/>
+  <text x="250" y="262" class="arrow-label">token</text>
+  <path d="M522 281 H580" class="arrow"/>
+  <text x="536" y="262" class="arrow-label">tool</text>
+  <path d="M822 281 H880" class="arrow"/>
+  <text x="834" y="262" class="arrow-label">authz</text>
+
+  <!-- outcome strip -->
+  <rect x="590" y="462" width="545" height="86" rx="12" class="box"/>
+  <text x="614" y="496" class="box-title">CI360 WORKFLOWS</text>
+  <text x="614" y="524" class="box-copy">read · configure · validate · compose multi-step product work</text>
+  <path d="M1010 356 V452" class="arrow"/>
+
+  <!-- security note -->
+  <rect x="60" y="462" width="460" height="86" rx="12" fill="#101910" stroke="#8fd99a" stroke-width="1.6" filter="url(#glow)"/>
+  <text x="84" y="496" class="box-title" fill="#8fd99a">AUTHORITY IS INHERITED, NOT INVENTED</text>
+  <text x="84" y="524" class="box-copy">model proposes · harness validates · product authorizes</text>
+
+  <!-- boundary note -->
+  <text x="305" y="392" class="small">the model is not the permission system</text>
+  <text x="305" y="414" class="small">token scoping keeps actions inside the operator’s authorized access</text>
+
+  <text x="60" y="612" class="small">Thomas Powell · public proof asset · no internal endpoints, customer data, or proprietary topology</text>
+</svg>
