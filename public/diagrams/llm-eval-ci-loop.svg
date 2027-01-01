@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">LLM evaluation CI loop</title>
+  <desc id="desc">Public architecture sketch showing scenario datasets, agent runs, artifacts, narrow LLM judges, CI evidence, and human rubric review.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8fd99a"/>
+    </marker>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#142014" stroke-width="1" opacity="0.55"/>
+    </pattern>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .title{font:56px 'Arial Narrow Bold',Impact,sans-serif;fill:#edf4ea;letter-spacing:-1.5px}
+      .subtitle,.label,.small{font:16px 'IBM Plex Mono',ui-monospace,monospace;fill:#849181}
+      .box-title{font:700 19px 'IBM Plex Mono',ui-monospace,monospace;fill:#edf4ea}
+      .box-copy{font:14px 'IBM Plex Mono',ui-monospace,monospace;fill:#aebba9}
+      .stamp{font:700 13px 'IBM Plex Mono',ui-monospace,monospace;fill:#8fd99a;letter-spacing:2px}
+      .arrow{stroke:#8fd99a;stroke-width:2.2;fill:none;marker-end:url(#arrow)}
+      .arrow-label{font:12px 'IBM Plex Mono',ui-monospace,monospace;fill:#8fd99a}
+      .box{fill:#0d120d;stroke:#2c4430;stroke-width:1.5}
+      .soft{fill:#101910;stroke:#3d7a4c;stroke-width:1.5}
+    </style>
+  </defs>
+
+  <rect width="1200" height="675" fill="#070a07"/>
+  <rect width="1200" height="675" fill="url(#grid)" opacity="0.55"/>
+  <rect x="28" y="28" width="1144" height="619" rx="18" fill="none" stroke="#1e281e" stroke-width="2"/>
+
+  <text x="60" y="82" class="title">LLM EVALUATION IN CI</text>
+  <text x="62" y="112" class="subtitle">public measurement loop · behavior over phrasing · evidence over mystery</text>
+
+  <!-- scenario -->
+  <rect x="60" y="178" width="250" height="145" rx="12" class="box"/>
+  <text x="84" y="212" class="box-title">SCENARIO DATASET</text>
+  <text x="84" y="242" class="box-copy">user intent</text>
+  <text x="84" y="264" class="box-copy">context + golden shape</text>
+  <text x="84" y="286" class="box-copy">must / must-not rubric</text>
+
+  <!-- run -->
+  <rect x="395" y="178" width="250" height="145" rx="12" class="soft"/>
+  <text x="419" y="212" class="box-title">SYSTEM RUN</text>
+  <text x="419" y="242" class="box-copy">LLM or agent</text>
+  <text x="419" y="264" class="box-copy">retrieval + tools</text>
+  <text x="419" y="286" class="box-copy">sampled behavior</text>
+
+  <!-- artifacts -->
+  <rect x="730" y="178" width="300" height="145" rx="12" class="box"/>
+  <text x="754" y="212" class="box-title">RUN ARTIFACTS</text>
+  <text x="754" y="242" class="box-copy">transcript</text>
+  <text x="754" y="264" class="box-copy">tool traces + retrieval context</text>
+  <text x="754" y="286" class="box-copy">actual outcome</text>
+
+  <!-- judges -->
+  <rect x="730" y="410" width="300" height="145" rx="12" class="soft"/>
+  <text x="754" y="444" class="box-title">NARROW JUDGES</text>
+  <text x="754" y="474" class="box-copy">groundedness</text>
+  <text x="754" y="496" class="box-copy">action correctness</text>
+  <text x="754" y="518" class="box-copy">completeness + safety</text>
+
+  <!-- ci gate -->
+  <rect x="395" y="410" width="250" height="145" rx="12" class="box"/>
+  <text x="419" y="444" class="box-title">CI EVIDENCE GATE</text>
+  <text x="419" y="474" class="box-copy">scenario diffs</text>
+  <text x="419" y="496" class="box-copy">rubric-level failures</text>
+  <text x="419" y="518" class="box-copy">reviewable artifacts</text>
+
+  <!-- human review -->
+  <rect x="60" y="410" width="250" height="145" rx="12" class="box"/>
+  <text x="84" y="444" class="box-title">HUMAN REVIEW</text>
+  <text x="84" y="474" class="box-copy">inspect surprises</text>
+  <text x="84" y="496" class="box-copy">repair rubrics</text>
+  <text x="84" y="518" class="box-copy">promote new scenarios</text>
+
+  <!-- arrows top -->
+  <path d="M312 250 H385" class="arrow"/>
+  <text x="329" y="231" class="arrow-label">cases</text>
+  <path d="M647 250 H720" class="arrow"/>
+  <text x="662" y="231" class="arrow-label">trace</text>
+
+  <!-- arrows down/left -->
+  <path d="M880 325 V400" class="arrow"/>
+  <text x="890" y="366" class="arrow-label">rubric</text>
+  <path d="M728 482 H655" class="arrow"/>
+  <text x="658" y="463" class="arrow-label">signals</text>
+  <path d="M393 482 H320" class="arrow"/>
+  <text x="328" y="463" class="arrow-label">failures</text>
+  <path d="M185 402 V333" class="arrow"/>
+  <text x="194" y="366" class="arrow-label">feedback loop</text>
+
+  <!-- center note -->
+  <rect x="395" y="326" width="250" height="62" rx="12" fill="#101910" stroke="#8fd99a" stroke-width="1.5" filter="url(#glow)"/>
+  <text x="419" y="352" class="stamp">MEASURE BEHAVIOR</text>
+  <text x="419" y="374" class="box-copy">not identical wording</text>
+
+  <text x="60" y="612" class="small">Thomas Powell · public proof asset · no proprietary prompts, datasets, or evaluation configuration</text>
+</svg>
