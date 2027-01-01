@@ -18,7 +18,7 @@ const htmlPath = join(dist, "index.html");
 check("dist/index.html exists", filesize(htmlPath) > 10000, "Run npm run build.");
 const html = existsSync(htmlPath) ? readFileSync(htmlPath, "utf8") : "";
 
-for (const asset of ["assets/ink.css", "assets/site.js", "assets/fonts/Anton-400.woff2", "assets/fonts/IBMPlexMono-400.woff2", "resume.pdf", "og.png", "llms.txt", "sitemap.xml", "robots.txt", "humans.txt"]) {
+for (const asset of ["assets/ink.css", "assets/site.js", "assets/fonts/Anton-400.woff2", "assets/fonts/IBMPlexMono-400.woff2", "resume.pdf", "og.png", "llms.txt", "sitemap.xml", "robots.txt", "humans.txt", "projects/index.html"]) {
   check(`${asset} copied`, filesize(join(dist, asset)) > 0, `Missing ${asset}; check assets/ and public/.`);
 }
 
@@ -27,7 +27,12 @@ check("JSON-LD Person block present", html.includes('"@type":"Person"') && html.
 check("canonical present", html.includes('rel="canonical" href="https://thomaspowell.dev/"'), "The canonical URL must point at https://thomaspowell.dev/.");
 check("island hooks present", (html.match(/data-isl=/g) || []).length >= 8, "The static markup should expose the vanilla island hooks.");
 
-for (const match of html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) {
+check("projects appendix canonical", readFileSync(join(dist, "projects/index.html"), "utf8").includes('rel="canonical" href="https://thomaspowell.dev/projects/"'), "Keep the projects appendix canonical URL correct.");
+check("sitemap includes projects appendix", readFileSync(join(dist, "sitemap.xml"), "utf8").includes("https://thomaspowell.dev/projects/"), "Add /projects/ to public/sitemap.xml.");
+check("IndexNow key present", existsSync(join(dist, "39d010b48158983c7d0a16cd6b81c6c9.txt")), "Keep the IndexNow verification key in public/.");
+
+const projectsHtml = readFileSync(join(dist, "projects/index.html"), "utf8");
+for (const match of `${html}\n${projectsHtml}`.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) {
   try {
     JSON.parse(match[1]);
   } catch (error) {
