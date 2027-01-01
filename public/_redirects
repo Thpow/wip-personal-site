@@ -1,1 +1,7 @@
 # https://developers.cloudflare.com/pages/platform/redirects/
+/portfolio / 301
+/portfolio/ / 301
+/portfolio/* / 301
+/research /projects/ 301
+/research/ /projects/ 301
+/research/* /projects/ 301
