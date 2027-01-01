@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://thomaspowell.dev/projects/">
 <meta property="og:image" content="https://thomaspowell.dev/og.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://thomaspowell.dev/projects/#page","url":"https://thomaspowell.dev/projects/","name":"Projects — Thomas Powell","description":"Selected projects by Thomas Powell, an artificial intelligence engineer at SAS, across agentic AI, MCP tooling, Rust systems, geospatial intelligence, game systems, and quantitative research.","isPartOf":{"@id":"https://thomaspowell.dev/#site"},"about":{"@id":"https://thomaspowell.dev/#thomas-powell"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"SAS 360 Agent Harness"},{"@type":"ListItem","position":2,"name":"Bliss Geospatial Intelligence Platform","url":"https://github.com/Thpow/worldwideview-rust"},{"@type":"ListItem","position":3,"name":"Bliss Kit","url":"https://github.com/Thpow/bliss-kit"},{"@type":"ListItem","position":4,"name":"BloodMC"},{"@type":"ListItem","position":5,"name":"Tollgate402","url":"https://github.com/Thpow/tollgate402"},{"@type":"ListItem","position":6,"name":"Agentic Skill Demo","url":"https://github.com/Thpow/agentic-skill-demo"},{"@type":"ListItem","position":7,"name":"Slimefun Fabric","url":"https://github.com/Thpow/slimefun-fabric"},{"@type":"ListItem","position":8,"name":"Quantitative Trading Research"}]}}
+{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://thomaspowell.dev/projects/#page","url":"https://thomaspowell.dev/projects/","name":"Projects \u2014 Thomas Powell","description":"Selected projects by Thomas Powell, an artificial intelligence engineer at SAS, across agentic AI, MCP tooling, Rust systems, geospatial intelligence, game systems, and quantitative research.","isPartOf":{"@id":"https://thomaspowell.dev/#site"},"about":{"@id":"https://thomaspowell.dev/#thomas-powell"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"SAS 360 Agent Harness"},{"@type":"ListItem","position":2,"name":"CI/CD DeepEval for Enterprise Platform","url":"https://thomaspowell.dev/writing/evaluating-llm-systems-in-ci/"},{"@type":"ListItem","position":3,"name":"Bliss Geospatial Intelligence Platform","url":"https://github.com/Thpow/worldwideview-rust"},{"@type":"ListItem","position":4,"name":"Bliss Kit","url":"https://github.com/Thpow/bliss-kit"},{"@type":"ListItem","position":5,"name":"BloodMC"},{"@type":"ListItem","position":6,"name":"Tollgate402","url":"https://github.com/Thpow/tollgate402"},{"@type":"ListItem","position":7,"name":"Agentic Skill Demo","url":"https://github.com/Thpow/agentic-skill-demo"},{"@type":"ListItem","position":8,"name":"Slimefun Fabric","url":"https://github.com/Thpow/slimefun-fabric"},{"@type":"ListItem","position":9,"name":"Quantitative Trading Research"}]}}
 </script>
 </head>
 <body>
@@ -30,6 +30,13 @@
     <p>Internal MCP-first agent harness for Customer Intelligence 360. The harness exposes MCP-tool versions of platform microservice APIs to Claude Sonnet 5.5 so natural-language requests can execute end-to-end CI360 workflows. Token-scoped user permissions keep agent-initiated actions inside the operator's authorized access instead of a broad service identity.</p>
     <p>The work is current SAS engineering rather than a public open-source project, so the public description is intentionally limited to architecture and safety posture.</p>
     <div class="project-links"><a href="/writing/token-scoped-mcp-agent-harness/">Read the public architecture note</a></div>
+  </article>
+
+  <article id="genai-evaluation">
+    <div class="meta">SAS · GenAI evaluation · CI/CD quality</div>
+    <h2>CI/CD DeepEval for Enterprise Platform</h2>
+    <p>Evaluation framework for the SAS 360 agentic platform. Batches of customer-like prompts are run against the agent and scored with LLM-as-a-judge metrics grounded in expected behavior, golden examples, and semantic quality. The public description is limited to evaluation principles rather than internal prompts, datasets, or proprietary configuration.</p>
+    <div class="project-links"><a href="/writing/evaluating-llm-systems-in-ci/">Read the LLM evaluation note</a></div>
   </article>
 
   <article id="bliss-geospatial">

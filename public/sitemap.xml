@@ -19,6 +19,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://thomaspowell.dev/writing/evaluating-llm-systems-in-ci/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://thomaspowell.dev/resume.pdf</loc>
     <lastmod>2026-12-31</lastmod>
     <priority>0.6</priority>

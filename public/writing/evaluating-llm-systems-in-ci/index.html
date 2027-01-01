@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluating Nondeterministic LLM Systems in CI — Thomas Powell</title>
+<meta name="description" content="Thomas Powell, artificial intelligence engineer at SAS, explains practical evaluation principles for nondeterministic LLM and agent systems in CI.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://thomaspowell.dev/writing/evaluating-llm-systems-in-ci/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/ink.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Evaluating Nondeterministic LLM Systems in CI">
+<meta property="og:description" content="A practical evaluation note by Thomas Powell on LLM-as-a-judge, scenario datasets, semantic quality, and CI discipline for agent systems.">
+<meta property="og:url" content="https://thomaspowell.dev/writing/evaluating-llm-systems-in-ci/">
+<meta property="og:image" content="https://thomaspowell.dev/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://thomaspowell.dev/writing/evaluating-llm-systems-in-ci/#article","url":"https://thomaspowell.dev/writing/evaluating-llm-systems-in-ci/","headline":"Evaluating Nondeterministic LLM Systems in CI","description":"A practical evaluation note by Thomas Powell on LLM-as-a-judge, scenario datasets, semantic quality, and CI discipline for agent systems.","author":{"@id":"https://thomaspowell.dev/#thomas-powell"},"publisher":{"@id":"https://thomaspowell.dev/#thomas-powell"},"isPartOf":{"@id":"https://thomaspowell.dev/#site"},"datePublished":"2026-12-31","dateModified":"2026-12-31","keywords":["Thomas Powell","artificial intelligence engineer","GenAI evaluation","LLM evaluation","DeepEval","LLM-as-a-judge","agent evaluation","CI","SAS CI360"],"about":[{"@type":"Thing","name":"LLM evaluation"},{"@type":"Thing","name":"generative AI quality engineering"},{"@type":"Thing","name":"continuous integration"}]}
+</script>
+</head>
+<body>
+<main class="seo-doc">
+  <div class="crumb"><a href="/">thomaspowell.dev</a> / writing / evaluating LLM systems in CI</div>
+  <article>
+    <div class="meta">evaluation note · GenAI quality · LLM-as-a-judge</div>
+    <h1>Evaluating nondeterministic LLM systems in CI</h1>
+    <p class="lede">A practical evaluation note by <strong>Thomas Powell</strong>, an artificial intelligence engineer at SAS, on testing LLM and agent systems whose correct output is behavioral rather than byte-identical. The note is intentionally general: it does not disclose internal prompts, datasets, customer examples, or proprietary evaluation configuration.</p>
+
+    <h2>Exact-match testing is the wrong default</h2>
+    <p>Traditional software tests often expect deterministic output. LLM systems break that assumption even when temperature is low: wording can vary, tool-use order can change, retrieval context can shift, and multiple answers can be equally correct. A test suite that demands identical text will either flake constantly or train developers to ignore failures.</p>
+    <p>The better question is behavioral: did the system satisfy the user-visible requirement? A documentation agent should ground its answer in the right sources. A workflow agent should select the right operation and preserve authorization boundaries. A support assistant should not invent missing facts. These are semantic properties, not string equality properties.</p>
+
+    <h2>Start with scenarios, not vibes</h2>
+    <p>Useful evaluation begins with a scenario dataset. Each case should represent a real class of user intent, the context the system is expected to use, and the behavioral properties that matter. Golden examples are helpful, but they should define the shape of a good answer rather than become the only acceptable answer.</p>
+    <p>For agent systems, scenarios need to cover more than happy-path generation. Include ambiguous requests, missing information, permission failures, retrieval misses, conflicting instructions, and operations that should not be attempted. The negative cases are often more valuable than the polished demos because they expose boundary confusion.</p>
+
+    <h2>LLM-as-a-judge is a signal, not an oracle</h2>
+    <p>LLM-as-a-judge is useful because it can score semantic properties at scale: groundedness, completeness, instruction following, action correctness, and tone. But the judge is another model, with its own blind spots. It should be given a rubric, relevant context, and explicit pass/fail criteria rather than asked for a generic score.</p>
+    <p>The evaluation design should separate independent questions. “Did the answer use the retrieved source?” is not the same as “was the source correct?” “Did the agent choose the right tool?” is not the same as “did the tool succeed?” Composite scores hide failure modes; narrower judgments make regressions diagnosable.</p>
+
+    <h2>CI should produce evidence, not mystery</h2>
+    <p>In a CI/CD evaluation harness, the important output is not just a green or red check. It is evidence: which scenario failed, which rubric dimension failed, what the system actually did, and what changed from the previous run. Without that evidence, evaluation becomes another flaky dashboard that engineers learn to ignore.</p>
+    <p>Batch evaluation is especially useful for nondeterministic systems because one run is not the whole distribution. Repeated samples can reveal instability, but repetition does not fix a bad rubric. A flaky score caused by vague criteria is a test-design problem; a flaky score caused by inconsistent system behavior is a product signal.</p>
+
+    <h2>Human review remains part of the system</h2>
+    <p>Automated evaluation should reduce repetitive review, not eliminate judgment. Humans still need to inspect surprising failures, update rubrics, add missing scenarios, and decide whether a model judge is measuring the right thing. Evaluation debt accumulates just like test debt: scenarios go stale, prompts change, and once-useful metrics can be gamed.</p>
+    <p>The healthy loop is iterative. Real failures become new scenarios. Rubric ambiguity becomes clearer criteria. Retrieval and tool-use failures become separate measurements. Over time, the suite becomes a compact description of what the system is supposed to do.</p>
+
+    <h2>Design lessons</h2>
+    <ul>
+      <li><strong>Measure behavior, not phrasing.</strong> Exact output matching is usually too brittle for LLM systems.</li>
+      <li><strong>Write scenario datasets deliberately.</strong> Include adversarial, negative, ambiguous, and permission-sensitive cases.</li>
+      <li><strong>Make judges narrow.</strong> Separate groundedness, completeness, tool selection, execution outcome, and style.</li>
+      <li><strong>Preserve artifacts.</strong> Scores without transcripts, tool traces, or expected behavior are hard to act on.</li>
+      <li><strong>Treat evaluation as a living system.</strong> Rubrics and scenarios need maintenance as the product and models change.</li>
+    </ul>
+
+    <h2>Why this matters</h2>
+    <p>Enterprise agent systems need more than a compelling demo. They need repeatable quality signals when prompts, models, retrieval sources, APIs, and product behavior change. DeepEval-style LLM-as-a-judge workflows are valuable when they are treated as disciplined measurement systems rather than magical proof of correctness.</p>
+    <p>That distinction is central to credible GenAI evaluation: automation scales the measurement, but engineering judgment still defines what correctness means.</p>
+
+    <h2>Related evidence</h2>
+    <p>Related project context appears in the <a href="/projects/">project appendix</a> and the <a href="/writing/token-scoped-mcp-agent-harness/">token-scoped MCP architecture note</a>. Controlled profiles are <a href="https://github.com/Thpow">Thomas Powell on GitHub</a> and <a href="https://www.linkedin.com/in/twpow/">Thomas Powell on LinkedIn</a>.</p>
+  </article>
+</main>
+</body>
+</html>
