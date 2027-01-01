@@ -18,7 +18,7 @@ const htmlPath = join(dist, "index.html");
 check("dist/index.html exists", filesize(htmlPath) > 10000, "Run npm run build.");
 const html = existsSync(htmlPath) ? readFileSync(htmlPath, "utf8") : "";
 
-for (const asset of ["assets/ink.css", "assets/site.js", "assets/fonts/Anton-400.woff2", "assets/fonts/IBMPlexMono-400.woff2", "resume.pdf", "og.png", "llms.txt", "sitemap.xml", "robots.txt", "humans.txt", "projects/index.html", "writing/token-scoped-mcp-agent-harness/index.html"]) {
+for (const asset of ["assets/ink.css", "assets/site.js", "assets/fonts/Anton-400.woff2", "assets/fonts/IBMPlexMono-400.woff2", "resume.pdf", "og.png", "llms.txt", "sitemap.xml", "robots.txt", "humans.txt", "projects/index.html", "writing/token-scoped-mcp-agent-harness/index.html", "writing/evaluating-llm-systems-in-ci/index.html"]) {
   check(`${asset} copied`, filesize(join(dist, asset)) > 0, `Missing ${asset}; check assets/ and public/.`);
 }
 
@@ -34,7 +34,8 @@ check("Search Console verification meta present", html.includes('name="google-si
 
 const projectsHtml = readFileSync(join(dist, "projects/index.html"), "utf8");
 const writingHtml = readFileSync(join(dist, "writing/token-scoped-mcp-agent-harness/index.html"), "utf8");
-for (const match of `${html}\n${projectsHtml}\n${writingHtml}`.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) {
+const evalWritingHtml = readFileSync(join(dist, "writing/evaluating-llm-systems-in-ci/index.html"), "utf8");
+for (const match of `${html}\n${projectsHtml}\n${writingHtml}\n${evalWritingHtml}`.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) {
   try {
     JSON.parse(match[1]);
   } catch (error) {
