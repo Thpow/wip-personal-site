@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Token-Scoped MCP Agent Harnesses — Thomas Powell</title>
+<meta name="description" content="Thomas Powell, artificial intelligence engineer at SAS, explains the public architecture principles behind token-scoped MCP enterprise agent harnesses.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://thomaspowell.dev/writing/token-scoped-mcp-agent-harness/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/ink.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Token-Scoped MCP Agent Harnesses for Enterprise Workflows">
+<meta property="og:description" content="A public architecture note by Thomas Powell on permission-aware MCP tool design for enterprise AI agents.">
+<meta property="og:url" content="https://thomaspowell.dev/writing/token-scoped-mcp-agent-harness/">
+<meta property="og:image" content="https://thomaspowell.dev/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://thomaspowell.dev/writing/token-scoped-mcp-agent-harness/#article","url":"https://thomaspowell.dev/writing/token-scoped-mcp-agent-harness/","headline":"Token-Scoped MCP Agent Harnesses for Enterprise Workflows","description":"A public architecture note by Thomas Powell on permission-aware MCP tool design for enterprise AI agents.","author":{"@id":"https://thomaspowell.dev/#thomas-powell"},"publisher":{"@id":"https://thomaspowell.dev/#thomas-powell"},"isPartOf":{"@id":"https://thomaspowell.dev/#site"},"datePublished":"2026-12-31","dateModified":"2026-12-31","keywords":["Thomas Powell","artificial intelligence engineer","Model Context Protocol","MCP","enterprise agents","Claude Sonnet 5.5","token-scoped permissions","SAS CI360"],"about":[{"@type":"Thing","name":"Model Context Protocol"},{"@type":"Thing","name":"enterprise AI agents"},{"@type":"Thing","name":"identity and access management"}]}
+</script>
+</head>
+<body>
+<main class="seo-doc">
+  <div class="crumb"><a href="/">thomaspowell.dev</a> / writing / token-scoped MCP agent harnesses</div>
+  <article>
+    <div class="meta">architecture note · Model Context Protocol · enterprise agents</div>
+    <h1>Token-scoped MCP agent harnesses</h1>
+    <p class="lede">A public architecture note by <strong>Thomas Powell</strong>, an artificial intelligence engineer at SAS, on the design principles behind MCP-first enterprise agent systems. The note is intentionally architectural: it does not enumerate internal endpoints, payload shapes, topology, customer data, or proprietary implementation details.</p>
+
+    <h2>The enterprise agent problem</h2>
+    <p>A useful enterprise agent cannot be only a chat interface placed next to a product. It needs a controlled way to act inside the product: read the right objects, mutate the right objects, compose multi-step workflows, and explain failures when an operation cannot be completed. At the same time, the agent must not become a shortcut around identity, authorization, or product boundaries.</p>
+    <p>The central design question is therefore not “what can the model say?” It is “what capabilities is the system willing to expose, under whose authority, with what validation, and with what evidence of what happened?”</p>
+
+    <h2>MCP as a capability boundary</h2>
+    <p>The Model Context Protocol is most useful in enterprise systems when it is treated as a capability boundary rather than a loose plugin format. Each tool should have a narrow contract: typed inputs, typed outputs, explicit errors, and a name that describes the actual operation. When microservice APIs are projected into MCP tools, the projection layer is where product capabilities become legible to the agent.</p>
+    <p>That translation layer matters. A raw API surface is often optimized for service ownership and transport efficiency, not for model reasoning. Good MCP tools instead describe workflow-relevant capabilities. They hide transport detail without hiding consequences: create means create, update means update, dry-run means dry-run, and a permission failure remains a permission failure.</p>
+
+    <h2>Token scoping is the safety primitive</h2>
+    <p>The most important rule in the SAS CI360 agent harness work is simple: the agent should act within the operator's authorized access. Token-scoped execution means the model is not implicitly elevated to a broad service identity. The agent may orchestrate work, but the action still occurs inside the permissions of the user who initiated it.</p>
+    <p>This changes the security posture of the whole system. The language model is not the permission system. It can propose a plan or select a tool, but access control remains anchored in the product's existing identity model. That separation is what makes an enterprise agent harness credible: capability exposure is deliberate, and authority is inherited rather than invented.</p>
+
+    <h2>The harness owns orchestration</h2>
+    <p>In this architecture, Claude Sonnet 5.5 supplies reasoning and tool selection, while the harness owns the operational loop. The harness is responsible for validating tool arguments, invoking the MCP surface, preserving error semantics, and returning results in a form the model can use for the next step. The model is powerful, but it is not trusted as the system of record.</p>
+    <p>That division is important because enterprise workflows are compositional. A single user request can span object lookup, configuration changes, validation, and follow-up checks. The harness has to keep those steps coherent without letting intermediate model text become authority. Structured tool results and explicit failure paths are more reliable than clever prompting.</p>
+
+    <h2>Design lessons</h2>
+    <ul>
+      <li><strong>Expose capabilities, not implementation accidents.</strong> Tool contracts should reflect user-meaningful operations rather than leaking every service detail.</li>
+      <li><strong>Keep authority outside the model.</strong> Token-scoped execution prevents “the agent can do anything” from becoming an unmanaged privilege boundary.</li>
+      <li><strong>Make errors machine-useful.</strong> Agents recover better from explicit validation, authorization, and dependency failures than from opaque transport errors.</li>
+      <li><strong>Prefer inspectable orchestration.</strong> A harness should make tool selection and outcomes reviewable rather than hiding behavior inside a monolithic prompt.</li>
+      <li><strong>Do not confuse fluency with control.</strong> Strong models make agent systems more capable; they do not replace validation, authorization, or deterministic execution boundaries.</li>
+    </ul>
+
+    <h2>Why this project matters</h2>
+    <p>The SAS 360 Agent Harness is current internal engineering work, so the public record is limited to architecture and safety posture. Even at that level, it demonstrates the core skills required for production agentic systems: translating enterprise APIs into MCP tools, preserving user authority through token scoping, designing model/harness responsibility boundaries, and keeping implementation claims separate from verification.</p>
+    <p>That is the part of agent engineering I care about most: not demo theatrics, but systems whose capabilities can be reasoned about, constrained, tested, and trusted.</p>
+
+    <h2>Related evidence</h2>
+    <p>Project context is indexed in the <a href="/projects/#sas-360-agent-harness">SAS 360 Agent Harness project entry</a>. Controlled profiles are <a href="https://github.com/Thpow">Thomas Powell on GitHub</a> and <a href="https://www.linkedin.com/in/twpow/">Thomas Powell on LinkedIn</a>.</p>
+  </article>
+</main>
+</body>
+</html>
