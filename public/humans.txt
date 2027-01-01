@@ -1,6 +1,6 @@
 /* TEAM */
 name: Thomas Powell
-role: AI Engineer
+role: Artificial Intelligence Engineer
 site: https://thomaspowell.dev
 location: Charlotte, NC
 
