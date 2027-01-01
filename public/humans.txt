@@ -8,4 +8,4 @@ location: Charlotte, NC
 built with: hand-authored static HTML + CSS + vanilla JS islands on Cloudflare Pages
 design: after blood-lang.org — druid green instead of blood red
 type: IBM Plex Mono + Anton
-last update: 2026-12-31
+last update: 2027-01-01
