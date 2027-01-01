@@ -30,7 +30,7 @@ check("island hooks present", (html.match(/data-isl=/g) || []).length >= 8, "The
 check("projects appendix canonical", readFileSync(join(dist, "projects/index.html"), "utf8").includes('rel="canonical" href="https://thomaspowell.dev/projects/"'), "Keep the projects appendix canonical URL correct.");
 check("sitemap includes projects appendix", readFileSync(join(dist, "sitemap.xml"), "utf8").includes("https://thomaspowell.dev/projects/"), "Add /projects/ to public/sitemap.xml.");
 check("IndexNow key present", existsSync(join(dist, "39d010b48158983c7d0a16cd6b81c6c9.txt")), "Keep the IndexNow verification key in public/.");
-check("Search Console verification file present", existsSync(join(dist, "googleba11b035c0bdc9ed.html")), "Keep the Google Search Console verification file in public/.");
+check("Search Console verification meta present", html.includes('name="google-site-verification" content="gT03t-IbhxPjfQtopmrd-3EogTe8MFGLiOxizozS984"'), "Keep the Google Search Console verification meta tag in index.html.");
 
 const projectsHtml = readFileSync(join(dist, "projects/index.html"), "utf8");
 for (const match of `${html}\n${projectsHtml}`.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) {
