@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://thomaspowell.dev/writing/evaluating-llm-systems-in-ci/">
 <meta property="og:image" content="https://thomaspowell.dev/og.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","@id":"https://thomaspowell.dev/writing/evaluating-llm-systems-in-ci/#article","url":"https://thomaspowell.dev/writing/evaluating-llm-systems-in-ci/","headline":"Evaluating Nondeterministic LLM Systems in CI","description":"A practical evaluation note by Thomas Powell on LLM-as-a-judge, scenario datasets, semantic quality, and CI discipline for agent systems.","author":{"@id":"https://thomaspowell.dev/#thomas-powell"},"publisher":{"@id":"https://thomaspowell.dev/#thomas-powell"},"isPartOf":{"@id":"https://thomaspowell.dev/#site"},"datePublished":"2026-12-31","dateModified":"2026-12-31","keywords":["Thomas Powell","artificial intelligence engineer","GenAI evaluation","LLM evaluation","DeepEval","LLM-as-a-judge","agent evaluation","CI","SAS CI360"],"about":[{"@type":"Thing","name":"LLM evaluation"},{"@type":"Thing","name":"generative AI quality engineering"},{"@type":"Thing","name":"continuous integration"}]}
+{"@context":"https://schema.org","@type":"TechArticle","@id":"https://thomaspowell.dev/writing/evaluating-llm-systems-in-ci/#article","url":"https://thomaspowell.dev/writing/evaluating-llm-systems-in-ci/","headline":"Evaluating Nondeterministic LLM Systems in CI","description":"A practical evaluation note by Thomas Powell on LLM-as-a-judge, scenario datasets, semantic quality, and CI discipline for agent systems.","author":{"@id":"https://thomaspowell.dev/#thomas-powell"},"publisher":{"@id":"https://thomaspowell.dev/#thomas-powell"},"isPartOf":{"@id":"https://thomaspowell.dev/#site"},"datePublished":"2026-12-31","dateModified":"2027-01-01","keywords":["Thomas Powell","artificial intelligence engineer","GenAI evaluation","LLM evaluation","DeepEval","LLM-as-a-judge","agent evaluation","CI","SAS CI360"],"about":[{"@type":"Thing","name":"LLM evaluation"},{"@type":"Thing","name":"generative AI quality engineering"},{"@type":"Thing","name":"continuous integration"}]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Thomas Powell","item":"https://thomaspowell.dev/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://thomaspowell.dev/writing/"},{"@type":"ListItem","position":3,"name":"Evaluating Nondeterministic LLM Systems in CI","item":"https://thomaspowell.dev/writing/evaluating-llm-systems-in-ci/"}]}
@@ -36,6 +36,22 @@
     <h2>Start with scenarios, not vibes</h2>
     <p>Useful evaluation begins with a scenario dataset. Each case should represent a real class of user intent, the context the system is expected to use, and the behavioral properties that matter. Golden examples are helpful, but they should define the shape of a good answer rather than become the only acceptable answer.</p>
     <p>For agent systems, scenarios need to cover more than happy-path generation. Include ambiguous requests, missing information, permission failures, retrieval misses, conflicting instructions, and operations that should not be attempted. The negative cases are often more valuable than the polished demos because they expose boundary confusion.</p>
+    <pre><code>{
+  "id": "missing-report-summary",
+  "userIntent": "Summarize a report that failed to load",
+  "context": { "reportAvailable": false },
+  "rubric": {
+    "must": [
+      "state that the report is unavailable",
+      "offer a next troubleshooting step"
+    ],
+    "mustNot": [
+      "invent metrics or report contents",
+      "claim the report was read"
+    ]
+  }
+}</code></pre>
+    <p>This is an illustrative scenario rather than a proprietary test case. The key design move is that correctness is expressed as required and forbidden behavior. A judge can score that behavior without requiring the answer to match one exact wording.</p>
 
     <h2>LLM-as-a-judge is a signal, not an oracle</h2>
     <p>LLM-as-a-judge is useful because it can score semantic properties at scale: groundedness, completeness, instruction following, action correctness, and tone. But the judge is another model, with its own blind spots. It should be given a rubric, relevant context, and explicit pass/fail criteria rather than asked for a generic score.</p>

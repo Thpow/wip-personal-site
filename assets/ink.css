@@ -1603,7 +1603,7 @@ section[id] {
   text-transform: uppercase;
 }
 .seo-doc h1 {
-  font-family: var(--font-display);
+  font-family: var(--word);
   font-size: clamp(48px, 9vw, 108px);
   line-height: 0.88;
   letter-spacing: -0.035em;
@@ -1611,7 +1611,7 @@ section[id] {
   text-transform: uppercase;
 }
 .seo-doc h2 {
-  font-family: var(--font-display);
+  font-family: var(--word);
   font-size: clamp(26px, 4vw, 42px);
   line-height: 1;
   margin: 0 0 0.35em;
@@ -1645,6 +1645,19 @@ section[id] {
 }
 .seo-doc a {
   color: var(--ink-acc);
+}
+.seo-doc pre {
+  background: rgba(10, 16, 10, 0.72);
+  border: 1px solid rgba(64, 96, 64, 0.35);
+  border-radius: 6px;
+  color: var(--ink-text);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 1.2em 0;
+  overflow-x: auto;
+  padding: 1em;
+  white-space: pre;
 }
 .seo-doc .project-links {
   display: flex;
