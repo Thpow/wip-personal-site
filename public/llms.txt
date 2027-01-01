@@ -101,5 +101,6 @@ aws · azure · docker · kubernetes · helm · terraform · github actions ·
 cloudflare | react · next.js · flask · axum · postgres · mysql · sqlite
 
 ## files
+- projects appendix: https://thomaspowell.dev/projects/
 - resume: https://thomaspowell.dev/resume.pdf
 - sitemap: https://thomaspowell.dev/sitemap.xml
