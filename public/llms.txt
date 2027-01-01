@@ -1,9 +1,9 @@
 # Thomas Powell
 
-> AI engineer at SAS (Customer Intelligence 360, Evolving AI team) in
+> Artificial intelligence engineer at SAS (Customer Intelligence 360, Evolving AI team) in
 > Charlotte, NC. Builds multi-agent systems, GenAI quality tooling on
 > DeepEval/LLM-as-a-judge, and cloud infrastructure. B.S. Computer Science
-> (Data Science), UNC Charlotte, 3.95 GPA, expected May 2026.
+> (Data Science), UNC Charlotte, 3.95 GPA.
 
 ## identity
 - name: Thomas Powell (Thomas Walker Powell)
