@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/web-manifest-combined.json",
+  "name": "Thomas Powell — AI Software Engineer",
+  "short_name": "Thomas Powell",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070a07",
+  "theme_color": "#070a07",
+  "description": "Portfolio of Thomas Powell — AI software engineer building multi-agent systems, GenAI evaluation, and cloud infrastructure.",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/ico.png", "sizes": "192x192", "type": "image/png" }
+  ]
+}

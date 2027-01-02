@@ -1,0 +1,23 @@
+{
+  "name": "thomaspowell-dev",
+  "homepage": "https://thomaspowell.dev",
+  "description": "Thomas Powell's hand-authored static portfolio — no framework, tiny vanilla islands",
+  "engines": {
+    "node": ">=20.3.0"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-static.mjs",
+    "dev": "node scripts/serve-static.mjs --port=5173",
+    "preview": "npm run build && node scripts/serve-static.mjs --dist --port=4173",
+    "deploy": "npm run verify && wrangler pages deploy ./dist",
+    "serve": "wrangler pages dev ./dist",
+    "test.smoke": "node scripts/verify-static.mjs",
+    "test.interactions": "node scripts/test-static-interactions.mjs",
+    "verify": "npm run build && npm run test.smoke"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

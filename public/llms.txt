@@ -1,0 +1,106 @@
+# Thomas Powell
+
+> AI software engineer at SAS (Customer Intelligence 360, Evolving AI team) in
+> Charlotte, NC. Builds multi-agent systems, GenAI quality tooling on
+> DeepEval/LLM-as-a-judge, and cloud infrastructure. B.S. Computer Science
+> (Data Science), UNC Charlotte, 3.95 GPA.
+
+## identity
+- name: Thomas Powell (Thomas Walker Powell)
+- email: thomas.walker.powell@gmail.com
+- phone: (919) 593-8731
+- site: https://thomaspowell.dev
+- github: https://github.com/Thpow
+- linkedin: https://www.linkedin.com/in/twpow/
+
+## work (SAS)
+- designed CI360's multi-agent orchestration: a supervisor agent reads
+  natural-language requests and delegates to specialized sub-agents that
+  operate the platform through its APIs; migrated the design to an MCP-first
+  harness, built the AI-first sandbox UI, and shipped a RAG documentation
+  agent (chunking + reranking) as an MCP-aligned tool.
+- set the team's GenAI quality strategy on DeepEval — LLM-as-a-judge in CI.
+- enterprise Selenium Grid on Kubernetes/Helm with parallel browser execution.
+- QA infrastructure in Terraform/DevContainers used across teams.
+- SplitStation (Flask + Split.io): production segment management adopted across QA.
+- internal CI360 CLI (Python/Click), adopted across the team.
+- SAS 360 Agent Harness: current MCP-first harness exposing CI360 microservice
+  APIs as tools to Claude Sonnet 5.5 for natural-language execution of
+  end-to-end workflows, with token-scoped permissions keeping agent actions
+  within the operator's authorized access.
+
+## agentic systems (personal)
+- Devin Autopilot: autonomous software-engineering system of role-specialized
+  agents with failure recovery, crash detection, self-restart, and model
+  fallback, designed for unattended development.
+- Bliss Intelligence: local persistent-mind research desk combining a Markdown
+  memory vault, revision history, graph retrieval, model/provider routing,
+  and role-based research workers.
+- Bliss Kit: standalone local-first sealed mind-corpus kit with hash-chained
+  memory entries, deterministic verification, cited lexical recall, an MCP
+  stdio server, mailbox steering, and a visual cockpit.
+- agentic-skill-demo: A/B harness comparing parallel AI coding-agent runs on
+  identical sandboxes.
+
+## geospatial and x402
+- Bliss Geospatial Intelligence Platform / worldwideview-rust: Rust platform
+  foundation with typed geospatial entities, plugin capability contracts,
+  ingestion connectors, an Axum HTTP/WebSocket API, browser globe shell,
+  and CLI utilities. Foundation stage, not feature-complete.
+- Enterprise Vigilance Analytics + Autonomous Options Desk: private geospatial
+  analytics design study with open-data ingestion, an MCP server surface,
+  audit-first broker execution, and an approval-gated multi-agent trading
+  desk. No profitability claim.
+- x402-openapi + agent-economy-pulse: public x402/OpenAPI endpoint metadata
+  and cross-platform agent-work market data feed, with public-safe
+  specifications and no credential material.
+- tollgate402: open agentic x402 commerce + Base USDC receipt workbench.
+
+## systems and games
+- slimefun-fabric: server-side Fabric port of Slimefun4 and its addon packs;
+  data-driven engine, mechanics runtime, DataLint + GameTest suite.
+- BloodMC: experimental Minecraft server written in Blood, targeting vanilla
+  Java Edition protocol compatibility with generated data tables, chunk
+  streaming, multiplayer interaction, and an in-progress Bedrock RakNet edge.
+  Active parity project, not a complete vanilla replacement.
+- lantern-deep: prize-winning dungeon crawler built and iterated fully
+  autonomously by AI agents.
+
+## finance and data research
+- ByteX: event-driven .NET algorithmic trading engine with deterministic
+  fixed-point money and multi-exchange adapters.
+- Compositum Evolute: Kalshi crypto market-making bot with paper/replay
+  harnesses, settlement-aware evolutionary parameter search, explicit risk
+  gates, and calibration diagnostics. Pre-profitability validation; no live
+  edge or return claim.
+- MutaCrypt: evolutionary strategy-research lab with a vectorized backtester,
+  LLM-guided mutation, and phylogeny-style visualization. Research tooling;
+  no return claim.
+- XRPL Market Maker: TypeScript XRP Ledger DEX bot structured in gated phases
+  from read-only logging through testnet execution and a mainnet gate.
+- IMC Prosperity 2025: Python competition workspace for market-data analysis,
+  strategy experiments, and iterative round research.
+- data-science research: S&P 500 return regression, candlestick random forests,
+  ticker clustering, employee-retention prediction, minimum-wage econometrics,
+  gold/crypto correlation, and walk-forward strategy evaluation.
+
+## other selected projects
+- Paper Trading Competition App: Swift mobile app for simulated stock-trading
+  competitions using real-time market data and REST APIs; deployed to the App Store.
+- Health & Data Systems: FDA drug-database modernization prototype in
+  MySQL/Docker plus CommonCare, a React/Flask/PostgreSQL app for booking and
+  biomarker trend tracking.
+- Spotify Playlist Builder: swipe-based playlist web app built at UNC Charlotte
+  AxeHack 2024; Second Place and Golden Hack Award.
+
+## stack
+python · typescript/javascript · rust · sql · java · swift · sas · c++ · r |
+multi-agent orchestration · model context protocol (mcp) · acp/json-rpc ·
+retrieval-augmented generation · deepeval · prompt engineering |
+aws · azure · docker · kubernetes · helm · terraform · github actions ·
+cloudflare | react · next.js · flask · axum · postgres · mysql · sqlite
+
+## files
+- projects appendix: https://thomaspowell.dev/projects/
+- resume: https://thomaspowell.dev/resume.pdf
+- sitemap: https://thomaspowell.dev/sitemap.xml
